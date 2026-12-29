@@ -2338,8 +2338,24 @@ def signed_tests():
 
 def recursive_tests():
     """Cyclic substitution with possibly infinite pieces and ordered prices."""
+    def internal_cycles(block):
+        """Check for a cycle anywhere in the block and from an entry (0, q)."""
+        # Keep both location and control. Exits and terminals leave the block.
+        graph = {v: [w[1:] for w in moves if w[0] == 'in']
+                 for v, (_, _, moves) in block.items()}
+        cyclic = {v for part in sccs(graph) for v in part
+                  if len(part) > 1 or v in graph[v]}
+        reached = set()
+        pending = [v for v in graph if v[0] == 0]
+        while pending:
+            v = pending.pop()
+            if v not in reached:
+                reached.add(v)
+                pending.extend(graph[v])
+        return bool(cyclic), bool(cyclic & reached)
+
     rng = random.Random(50017)
-    cases = ordered = strict = internal = 0
+    cases = ordered = strict = internal = entry_reachable = 0
     for cycle in (1, 2, 3):
         # Several tiny arenas permit exhaustive checking of the valuations
         # of exits upward in a chain of recursive slot labels.
@@ -2417,16 +2433,17 @@ def recursive_tests():
                        for i in range(width-1) for q in qs)
             ordered += 1
             strict += any(loc[0, q] < loc[width-1, q] for q in qs)
-            internal += any(w[0] == 'in' and w[1] == x for block in blocks
-                            for (x, q), (a, c, moves) in block.items() for w in moves)
+            anywhere, from_entry = zip(*(internal_cycles(block) for block in blocks))
+            internal += any(anywhere)
+            entry_reachable += any(from_entry)
             cases += len(prices) * len(loc)
     # Ignoring route colors makes the one-step effects identical here.
     plain = lambda x: x
     assert all(plain(t) == t for t in (False, True))
     assert accepts(0, lambda v: (0, 2, [v]))
     assert not accepts(0, lambda v: (0, 1, [v]))
-    assert strict and internal
-    return ordered, strict, internal, cases
+    assert strict and 0 < entry_reachable <= internal <= ordered
+    return ordered, strict, internal, entry_reachable, cases
 
 
 def tape_tests():
@@ -3475,15 +3492,19 @@ def total_language_tests():
     rng = random.Random(650051)
     counts = dict.fromkeys(('bottom', 'top', 'path', 'win', 'lose'), 0)
     mixed = games = largest = game_nodes = 0
+    varied_side = False
 
     def from_graph(own, col, edge, masks, branch):
         nonlocal mixed, games, largest, game_nodes
-        games += 1
         active = set(reachable(0, lambda v: (0, 0, edge[v]))[0])
         places = {v for v in active if own[v] == 1}
 
         def actual_label(v):
+            nonlocal varied_side
             nodes = set(reachable((v, 0), lambda w: (0, 0, branch[w]))[0])
+            # Compare observations within one side of a reachable Adam position.
+            if any(masks[w] != masks[v, 0] for w in nodes):
+                varied_side = True
             if any(s & (s-1) for w in nodes for s in masks[w]):
                 return 'top'
             d = all(masks[w][0] in (1, 2, 4) for w in nodes)
@@ -3621,6 +3642,7 @@ def total_language_tests():
         largest = max(largest, len(tables[0]))
         result = ('root',) in parity(*tables)[0]
         assert result == (case in ('top', 'win'))
+        games += 1
 
     profiles = ((0, 0, 0), (1, 0, 0), (2, 0, 0), (4, 0, 0),
                 (0, 1, 2), (1, 1, 2), (2, 1, 2), (4, 1, 2),
@@ -3630,6 +3652,9 @@ def total_language_tests():
         masks = {(0, 0): a, (1, 0): b}
         from_graph([1, 1], [2, 3], {0: [0, 1], 1: [0, 1]}, masks,
                    {w: (w, w) for w in masks})
+    grid_cases = games
+    assert grid_cases == 144, grid_cases
+
     # Nontrivial infinite well-formed and malformed tracks.
     for i in range(170):
         n = rng.randint(1, 5)
@@ -3646,6 +3671,9 @@ def total_language_tests():
                 side[w] = row if i % 3 or not j else rng.choice(profiles)
                 branch[w] = [(v, rng.randrange(arity)), (v, rng.randrange(arity))]
         from_graph(own, col, edges, side, branch)
+    seeded_cases = games - grid_cases
+    assert seeded_cases == 170, seeded_cases
+    assert varied_side, "No reachable side has distinct observations at different addresses"
     assert mixed and min(counts.values())
     return games, counts, mixed, largest, game_nodes
 
@@ -3756,7 +3784,8 @@ def supplementary_tests():
     print("Joint cuts (games, safe, changed, separate witnesses)", joint_cut_tests())
     print("Hidden steps (graphs, valid, genuine skips, malformed, stalled)", hidden_tests())
     print("Signed cuts (games, preserved wins, changed exits, switches)", signed_tests())
-    print("Cyclic pieces (ordered, strict, internal cycles, local tests)", recursive_tests())
+    print("Cyclic pieces (ordered samples, strict, with an internal cycle, "
+          "with one reachable from an entry, local tests)", recursive_tests())
     print("Root cuts (high, low, positive, fixed negative, changed)", return_cut_tests())
     print("Shifted words (arcs, long, delayed transformations)", shift_graph_tests())
     print("Ordered cycles (guards, comparisons, collapsed observations)", cycle_tests())

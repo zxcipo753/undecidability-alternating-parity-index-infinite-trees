@@ -1,7 +1,7 @@
 # Undecidability of the Alternating Parity Index on Full Binary Trees
 
 Qian Peng and Peiwei Wu  
-December 30, 2026 | Version 1.0.0 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
+December 30, 2026 | Version 1.0.1 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 Correspondence goes to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
 [Repository](https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees)
@@ -62,14 +62,17 @@ OMP_NUM_THREADS=1 python3 -I -B verify.py --exhaustive
 
 A successful run ends with `PASS` and exit code 0. The core checks include
 129,881 assignments to colored exits of sampled blocks, 3,896 explicit
-strategy tables and 314 combined games. These finite regressions do not
-constitute a formal proof of undecidability. The proof for arbitrary
-machines and infinite trees is in the manuscript.
+strategy tables and 314 combined games. The verifier checks the 144
+profile pairs and 170 seeded cases separately. It also checks that
+at least one reachable side has different observations at two addresses.
 
-## Review status
+The supplementary cyclic piece tests count samples with a directed
+cycle inside a block and, separately, those with a cycle reachable
+from a block entry using only internal moves.
 
-Post-lock dual blind audit is pending. Both independent reviews are to
-begin only after the release is locked. No audit outcome is claimed.
+These finite regressions do not constitute a formal proof of
+undecidability. The proof for arbitrary machines and infinite trees
+is in the manuscript.
 
 ## Citation
 

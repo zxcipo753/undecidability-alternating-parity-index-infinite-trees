@@ -170,6 +170,18 @@ game automata, including with a specified set of priorities.
 Theorem~\ref{thm:separation} allows every alternating $J$-test as a
 separator.
 
+Barcel\'o, Figueira and Morvan~\cite[Section~4]{BFM} augment machine
+configurations with two unary strings $a^n$ and $b^n$ of equal length
+that grow together. They use two tagged copies of each configuration
+to reduce regularity of the reachable set to regular graph coloring.
+Arnold, Michalewski and Niwi\'nski~\cite[Theorem~16]{AMN} exhibit
+disjoint tree languages at each alternating level $\Sigma_n$, $n\ge2$,
+with no $\Delta_n$ separator. Neither work gives the regular invariant
+of Section~\ref{sec:words}, which requires membership to agree across
+every edge of a symmetric, length-preserving relation, or the effective
+reduction from its existence to the alternating index of a total tree
+language. Our proof uses neither result as a lemma.
+
 Kuperberg, Niwi\'nski, Parys and Skrzypczak~\cite[Theorem~7.1 and
 Section~8]{KNPS} prove undecidability for extensions of monadic
 second-order logic by index quantifiers on trees. They distinguish the
@@ -2012,9 +2024,10 @@ unrestricted input automaton can be translated using any interval
 containing its priorities and both parities. Thus the fixed-interval
 definability problem for closed formulas on these trees is recursively
 enumerable complete for every $|J|\ge3$. The distinction in
-Section~\ref{sec:gap} also holds for the minimum number of dependency
-levels with either starting parity. Indeed numbers can be compressed
-in order as in that proof, preserving the dependency inequalities.
+Section~\ref{sec:gap} also holds for the minimum width of one common
+dependency-respecting priority interval, allowing either starting parity.
+Compressing the priorities in order as in that proof preserves the
+dependency inequalities.
 The class of models and the two named successor relations stay fixed.
 
 
@@ -2051,8 +2064,10 @@ to the distinct colored exits across the sampled transitions. It tests
 both implications in \eqref{eq:sandwich}, including a case with no
 common lower labelling.
 \item \texttt{total\_language\_tests} checks a combined $[0,2]$ machine
-for one explicit cover on $314$ graph presentations, including inputs
-with both exceptional values at different positions.
+for one explicit cover on $314$ graph presentations. It checks all
+$144$ ordered pairs of side profiles and $170$ seeded examples.
+The suite requires a reachable side with distinct observations at two
+addresses and an input with both exceptional values at different positions.
 \item \texttt{modal\_tests} compares simultaneous fixed points and two
 scalar elimination orders with independent finite parity games.
 \end{itemize}
@@ -2076,7 +2091,7 @@ or establish the equivalence with halting on arbitrary machines.
 Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
-\begin{thebibliography}{11}
+\begin{thebibliography}{13}
 \interlinepenalty=10000
 
 \bibitem{Arnold}
@@ -2086,11 +2101,26 @@ The $\mu$-calculus alternation-depth hierarchy is strict on binary trees.
 33(4--5), 329--339, 1999.
 \doi{10.1051/ita:1999121}.
 
+\bibitem{AMN}
+Andr\'e Arnold, Henryk Michalewski and Damian Niwi\'nski.
+On the separation question for tree languages.
+\emph{Theory of Computing Systems} 55, 833--855, 2014
+(published online in 2013).
+\doi{10.1007/s00224-013-9461-4}.
+
 \bibitem{AN}
 Andr\'e Arnold and Damian Niwi\'nski.
 \emph{Rudiments of $\mu$-Calculus}.
 Studies in Logic and the Foundations of Mathematics, vol.~146.
 Elsevier, 2001.
+
+\bibitem{BFM}
+Pablo Barcel\'o, Diego Figueira and R\'emi Morvan.
+Separating automatic relations.
+In \emph{48th International Symposium on Mathematical Foundations of
+Computer Science (MFCS)}, LIPIcs 272, 17:1--17:15, 2023.
+\doi{10.4230/LIPIcs.MFCS.2023.17}.
+Full version, \href{https://arxiv.org/abs/2305.08727}{arXiv:2305.08727}.
 
 \bibitem{CS}
 Lorenzo Clemente and Micha{\l} Skrzypczak.
