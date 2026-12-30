@@ -3843,6 +3843,75 @@ def positive_tests():
     return moves, comparisons
 
 
+def exposed_word_tests():
+    """Test the subset decoder on two blocks with two tags and two values."""
+    words = list(it.product(range(2), repeat=2))
+    def slot(pos, i):
+        return 1 << (8 * pos + i)
+
+    def lower(tag, w):
+        return sum(slot(pos, 2 * tag + a) for pos, a in enumerate(w))
+
+    def edge(x, y):
+        return lower(0, x) | lower(1, y) | sum(
+            slot(pos, 4 + 2 * a + b) for pos, (a, b) in enumerate(zip(x, y)))
+
+    def supported(mask):
+        result = set()
+        for tag in range(2):
+            choices = [[a for a in range(2) if mask & slot(pos, 2 * tag + a)]
+                       for pos in range(2)]
+            result.update(it.product(*choices))
+        return result
+
+    # Compare the fixed-tag product with direct inclusion of downsets.
+    # Upper slots cannot support a lower word on their own.
+    lowers = [(w, lower(tag, w)) for w in words for tag in (0, 1)]
+    table = [supported(mask) for mask in range(1 << 16)]
+    for mask, vertices in enumerate(table):
+        assert vertices == {w for w, required in lowers if mask & required == required}
+    assert not table[slot(0, 0) | slot(1, 2)]
+
+    def submasks(mask):
+        sub = mask
+        while True:
+            yield sub
+            if not sub:
+                return
+            sub = (sub - 1) & mask
+
+    comparisons = strict = missing = 0
+    for labeling in it.product(range(2), repeat=len(words)):
+        color = dict(zip(words, labeling))
+        signed = [set(), set()]
+        for x, mask in lowers:
+            signed[color[x]].add(mask)
+        for x, y in it.product(words, repeat=2):
+            if color[x] == color[y]:
+                signed[color[x]].add(edge(x, y))
+        # Opposite signs can have common lower bounds outside the domain.
+        down = [{s for t in terms for s in submasks(t)} for terms in signed]
+        assert all(not table[s] for s in down[0] & down[1])
+        for left, right in it.product(*signed):
+            for base in submasks(left | right):
+                bits = {color[x] for x in table[base]}
+                if not bits:
+                    missing += 1
+                    continue
+                # Witness a displayed bit absent from a projected certificate.
+                b = [any(base & (1 << k) and not t & (1 << k) for k in range(16))
+                     for t in (left, right)]
+                assert any(b)
+                for i, t in enumerate((left, right)):
+                    assert (not b[i]) == (base & t == base)
+                    if not b[i]:
+                        assert bits == {i} and b[1-i]
+                        strict += base != t
+                comparisons += 1
+    assert strict and missing
+    return comparisons, strict, missing
+
+
 def proof_tests(exhaustive):
     print("Parity games vs independent positional enumeration", graph_tests())
     print("Named trees (lassos, accepted, green, newly named, longest)", safra_tests())
@@ -3858,6 +3927,7 @@ def proof_tests(exhaustive):
     print("Modal translation (entries, updates, shared directions, nested, width)", modal_tests())
     print("Modal markings (operations, branching graphs, ambiguous)", branching_tests())
     print("Positive letters (moves, code comparisons)", positive_tests())
+    print("Exposed subsets (comparisons, strict, unsupported)", exposed_word_tests())
 
 
 def supplementary_tests():

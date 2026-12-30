@@ -51,29 +51,31 @@
 For every fixed finite interval $J$ of at least three consecutive priorities,
 deciding whether a regular tree language has an alternating parity
 automaton with priorities in $J$ is complete for the recursively
-enumerable sets under computable many-one reductions. The input may be a
-nondeterministic parity automaton on full infinite ordered binary trees
-over two letters. For every $n\ge3$ there is a computable family
-with alternating presentations in both $[0,n]$ and $[1,n+1]$.
-The minimum number of priorities is $n$ or $n+1$. It is undecidable
-which suffices, even with the starting parity left open. For an
-increasing language given by an alternating $J$-automaton over
-$0<1$, deciding whether an equivalent $J$-automaton can read the
-letter only positively is also complete for the recursively
-enumerable sets.
+enumerable sets under computable many-one reductions. This holds for
+nondeterministic parity input on full infinite ordered binary trees
+over two letters. For every $n\ge3$ we construct a family with alternating
+presentations in both $[0,n]$ and $[1,n+1]$. Allowing either starting
+parity, the minimum number of priorities is $n$ or $n+1$. It is
+undecidable which value occurs.
 
-The reduction encodes a regular invariant of a machine computation
-by two tests on a common domain. The difficulty is to recover those
-tests from a recognizer whose answer is prescribed on every input.
-We let the tests predict moves in a game and use two shared strategy
-certificates to extract simultaneous constraints on any recognizer.
-Both problems remain complete for the modal $\mu$-calculus with a
-common dependency-respecting priority interval, on binary trees
-with named successors and on Kripke structures with one relation.
-For the latter, ordinary index feasibility needs no proposition
-letters and the positivity problem needs just one. Hardness persists
-on finite structures of outdegree at most two. At outdegree at most
-one, two priorities suffice for ordinary recognition.
+Given an alternating $J$-automaton for an increasing language over
+$0<1$, deciding whether an equivalent $J$-automaton can read the bit
+only positively is also recursively enumerable complete. For any fixed
+$3\le n<m$ we supply an ordinary presentation with $n$ priorities
+and a positive one with $m$. The ordinary minimum is $n$, yet it is
+undecidable whether the positive minimum is $n$ or $m$.
+
+The reduction encodes a regular invariant by two tests that predict
+moves in a game. Two shared strategy certificates let us recover a
+cover by such tests from a recognizer required to answer on every tree.
+
+Both completeness results and both gaps hold for the modal
+$\mu$-calculus with a common dependency-respecting priority interval,
+on binary trees with named successors and on Kripke structures with
+one relation, even finite ones of outdegree at most two. For one
+relation, ordinary feasibility needs no proposition letters and
+positivity needs just one. At
+outdegree at most one, two priorities suffice in both settings.
 \end{abstract}
 
 \section{The index question}\label{sec:intro}
@@ -130,6 +132,15 @@ one or two priorities and becomes undecidable at three. The reduction
 will expose certain game outcomes as ordinary bits. A negative query
 can then detect a missing certificate, while a positive automaton
 must cope with that possibility without seeing a zero.
+
+How much can positivity cost? Even at ordinary minimum three, the
+positive minimum can be arbitrarily large. In
+Theorem~\ref{thm:cost} we expose a second set of bits, those
+encoding finite words inside the reduction. A positive test can
+detect that a certificate omits a displayed bit. It cannot in
+general detect the reverse discrepancy. We show that this one
+direction suffices by using an invariant that exists for every
+machine but may have no finite-state implementation.
 
 \subsection{Structure of the reduction}
 
@@ -217,8 +228,8 @@ Theorem~\ref{thm:frames} concerns every target interval of width at
 least three and permits unrestricted input. Restrictions on the models
 can change the hierarchy itself. For example, Lehtinen and
 Lhote~\cite{LL} obtain collapses on classes of unordered trees
-of bounded Cantor--Bendixson rank. Here the domain is the full infinite binary tree, with no
-restriction on the labelling.
+of bounded Cantor--Bendixson rank. In our tree automaton problem the
+underlying tree is full and binary, with unrestricted labelling.
 
 Barcel\'o, Figueira and Morvan~\cite[Section~4]{BFM} augment machine
 configurations with two unary strings $a^n$ and $b^n$ of equal length
@@ -253,11 +264,13 @@ automata. Idir and Lehtinen~\cite[Theorem~1]{IL} characterize it by a
 uniform bound in games on a guidable input. Requiring the \emph{output}
 to be guidable gives a different decision problem solved by
 Niwi\'nski and Skrzypczak~\cite[Theorem~12]{NS}.
-Our preprints on nondeterministic feasibility~\cite{PW} and on
-boundedness for an automaton with a fixed list of counters~\cite{PWcost}
-concern these uniform bounds. A bound on one given machine and a
-search over all alternating transition systems have different
-quantifiers. Our completeness proofs use neither decision procedure.
+Our preprint~\cite{PW} gives a decision procedure for
+nondeterministic feasibility. Its treatment of separation likewise
+requires a nondeterministic separator. In~\cite{PWcost} the question
+is whether a single bound suffices on all trees for a given automaton
+with a finite list of counters. Here the search ranges over all
+alternating transition systems in the interval. Our completeness
+proofs use neither decision procedure.
 The conversion to nondeterministic \emph{input} below has no constraint
 on the resulting priorities.
 
@@ -272,7 +285,9 @@ Venema~\cite[Theorem~5.4]{EV}. Kuperberg~\cite[Theorem~6.1]{K}
 proves undecidability of positive first-order definability for regular
 languages of finite words. Our question concerns infinite trees and
 asks to preserve a given priority interval, even when an ordinary
-test in that interval is supplied.
+test in that interval is supplied. Theorem~\ref{thm:cost} rules out
+even a bound on the index of a positive equivalent as a function of
+the ordinary index alone.
 
 \section{Parity games and two game facts}\label{sec:games}
 
@@ -1506,7 +1521,7 @@ Here $D$ denotes a local predicate. The earlier word domain will
 no longer be needed under that name.
 
 \begin{lemma}[Forecasts]\label{lem:forecasts}
-One $J$-test for $F$ uses only positive queries of
+For $|J|\ge3$, one $J$-test for $F$ uses only positive queries of
 $C,H_0,H_1,R_0,R_1$ and works for every assignment in the table,
 independently at every occurrence of $\free$.
 \end{lemma}
@@ -2136,6 +2151,193 @@ guess. The empty language uses a false transition. Duality as above
 handles an odd singleton. Even shifts cover all remaining intervals.
 \end{proof}
 
+\subsection{An arbitrary cost for positivity}\label{sec:cost}
+
+The extra priority in Theorem~\ref{thm:positive} is a feature of that
+family. There is no bound on the positive minimum in terms of the
+ordinary minimum, even for binary inputs.
+
+\begin{theorem}[Prescribed positive gap]\label{thm:cost}
+Fix $J=[i,i+n-1]$ and $G=[i,i+m-1]$ with $3\le n<m$. From a machine
+$M$ one can compute an ordinary $J$-test and a positive $G$-test
+for the same increasing language of binary-labelled full binary trees.
+Its ordinary minimum is $n$. Its positive minimum is $n$ if $M$ halts
+and $m$ otherwise, allowing either starting parity. In the halting
+case a positive $J$-test exists.
+\end{theorem}
+
+\begin{proof}
+Put $K=G+1$. The game language $W(G)$ has no $K$-test, by the
+shift argument of Corollary~\ref{cor:gap}. We use $G$ for both the
+marked games in the terms and the outer prediction game. The
+fixed-marking tests and the forecast construction still work in $J$.
+Indeed their word monitors store the chosen ceiling from $G$ in
+finite control and emit only a \Buchi{} or a co-\Buchi{} pair from $J$.
+The impossibility argument of Lemma~\ref{lem:positive} applies to
+positive presentations of the prediction game in $K$, since its
+conclusion would be a $K$-test for $W(G)$.
+
+The difficulty is in the leaves. The word tests of
+Section~\ref{sec:wordtrees} would query a game of high index
+even in the ordinary recognizer. We instead expose the
+word bits and require the separator to read them positively. This
+also changes what a certificate can check about the base.
+
+\paragraph{Exposed word bits.}
+Use the word and term constructions of
+Sections~\ref{sec:words}--\ref{sec:cover} with the following changes.
+The term alphabet is $\Sigma_0\times 2^\Lambda$. The first coordinate
+contains all structural data, including the letters of the marked
+games. At a word block read the subset of $\Lambda$ at its root
+directly as the true bits. Discard the marker games, keeping a fixed
+continuation address. The subset coordinate elsewhere is ignored.
+Write $t\le t'$ for equality of all structural data and pointwise
+inclusion of the subsets. Positivity on this alphabet means transition
+implication for each such letter comparison.
+
+As before, original words require exact principal downsets and legality.
+An enlarged word must reach a stop and support some tagged lower
+vertex, meaning that the downset of each guessed letter is contained
+in the displayed subset at that block. Write $U'$ for the enlarged
+terms and $V'_0,V'_1$ for the original terms forced to $0,1$,
+respectively. The former has a
+positive $J$-test by finite search and the universal call check.
+The latter two are regular by the exact-set construction. We use
+the following three properties of \eqref{eq:cover} for these data.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is always a cover by upward sets, with no regularity
+requirement. On ordinary vertices take equality of the two counts,
+and in checking mode take equality of the two \emph{remaining}
+counts after the marked prefixes. Ordinary steps add one to
+both counts, checking steps subtract one from both remainders,
+and entry into checking mode preserves both. Thus \eqref{eq:invariant}
+holds on every edge, including backward steps. Give an enlarged word the
+bits of all supported lower vertices, using $1$ for membership in
+this invariant. The set is nonempty and increases by inclusion when
+bits are added. On an original word it is a singleton, since both
+endpoints of an edge agree. Extend these sets by the possible-value
+rules of Section~\ref{sec:separation}. Every old marking remains
+available under an increase, and negating every member of a set
+preserves inclusion of sets. On original terms the resulting set is
+still a singleton contained in the original possible set. Taking
+membership of each bit on $U'$ gives the claimed upward cover.
+In particular
+\begin{equation}\label{eq:nomeet}
+ \text{there are no }u\in U',\ t_0\in V'_0,\ t_1\in V'_1
+                 \text{ with }u\le t_0\text{ and }u\le t_1 .
+\end{equation}
+Indeed any bit covering $u$ would also cover the opposite signed term.
+
+\item If $M$ halts there is a cover by positive $J$-tests. Use the
+regular invariant and the two recursive tests of
+Theorem~\ref{thm:cover}. Each supported-letter check now uses only
+positive subset queries. As there, a single successful choice per
+argument proves coverage, and uniqueness on original terms gives
+the exclusions. We need no test computing all possible values on
+enlarged terms.
+
+\item A cover by positive $K$-tests implies that $M$ halts. Its
+test for $1$ separates the two signed sets. Apply the shortest-path
+argument of Section~\ref{sec:path} with $W(G)$ in place of $W(I)$
+and $K$ as the test interval. The two walks would give a $K$-test
+for $W(G)$, so the signed components are disjoint. Their upward
+formulas and the fixed leaf header preserve positivity in the
+displayed subsets. With fixed padding these partition tests give
+regular upward word tests directly. Read backwards from the stop
+as in Section~\ref{sec:wordtrees}, using the increase of the displayed
+downsets in place of the marker pair. Restriction to tag zero gives
+a regular invariant.
+\end{enumerate}
+
+\paragraph{Comparing a base with a certificate.}
+Use the visible side bits of Section~\ref{sec:positive}. At each
+address the base now has one slot per structural letter and one
+independent slot per element of $\Lambda$. Only the structural
+letters and the letters on the two certificate tracks are subject
+to the collision and coverage checks. The independent slots display
+an arbitrary subset, including the empty set. The certificates are
+for $V'_i$ and specify both coordinates of their projections by a
+single certificate letter.
+
+Keep $D,C$ with these conventions and $U'$ in place of $U$. Change
+$B_i$ to search for a structural mismatch or an element displayed
+in the base but absent from the projected subset of certificate $i$.
+For the latter witness, test the base slot and a certificate letter
+whose projection omits that element, both positively. With $D,C$
+and no collision, this says exactly $t\not\le t_i$. Thus
+\eqref{eq:nomeet} guarantees $B_0\lor B_1$. The ordered decoder
+table is exhaustive. At $\force_i$ we now know $t\le t_i$. For
+any upward cover, membership of $t$ in the opposite class would
+put $t_i$ in that class too. Hence \eqref{eq:predicates} still
+gives exactly the required forecast when a positive cover is available.
+
+Use \eqref{eq:total} with this decoder. The tests for
+$\Col,D,C,B_i$ are positive in the visible bit and fit in $J$.
+For $D$ guess and verify the structural letter $a$. Write $p_r$
+for the slot of $r\in\Lambda$. Simulate each transition by
+\[
+ \bigvee_{S\subseteq\Lambda}
+   \left(\delta(q,(a,S))\land\bigwedge_{r\in S}p_r\right).
+\]
+Every verified guess underestimates the actual subset, whose
+transition it implies by positivity. The actual subset itself
+is available. Thus \eqref{eq:nonbottom} and \eqref{eq:top} give
+positive exception checks. The modified-game transition of
+Section~\ref{sec:positive} gives a positive $G$-test since
+$J\subset G$. For an ordinary $J$-test use the forecasts
+$R_i=D\land(\neg C\lor B_{1-i})$. A missing certificate letter
+or a bad trace still witnesses $\neg C$ on collision-free sides.
+Both presentations are computed without an invariant. In the
+halting case (ii) supplies positive $J$-forecasts instead, using
+the same subset simulation.
+
+\paragraph{The lower bound.}
+Suppose $M$ does not halt and a positive $K$-test recognizes this
+language. Observe all its states on the side $b(t)$ displaying the
+base $t$ alone, with all certificate slots zero. The resulting
+vector $w(t)$ consists of positive $K$-tests on terms. Collapse
+the fixed blocks with a single structural slot set and with the
+independent slots copied from $t$. Enlarging the subset only changes
+zeros to ones. Expansion preserves the transition implications on
+coloured exits as in Section~\ref{sec:positive}.
+
+By (iii) there is no positive $K$-cover. The finite union argument
+of \eqref{eq:triple} applies to $w$, since the positive test for
+$U'$ also fits in $K$ by shifting $J$ up by two. Obtain $u,t_0,t_1$
+with $w(u)\subseteq w(t_i)$ for both $i$. Use the four sides of
+Section~\ref{sec:decoder} with correct certificates for these $t_i$.
+The empty base has all slots zero. The two upper sides decode
+correctly by \eqref{eq:nomeet}. Adding certificates or filling the
+empty base only raises visible bits. Positivity thus gives all four
+state inclusions, using the vector comparisons first for $\free$.
+Collapsing the skeleton would give the impossible positive
+$K$-presentation of the prediction game.
+
+Finally add the selector for $W(J)$ and encode the ordinary alphabet
+as in Theorem~\ref{thm:positive}. The selector forces ordinary
+minimum $n$. The exclusion of positive $K$-tests in the nonhalting
+case rules out every positive presentation with fewer than $m$
+priorities by compression. The two upper bounds give the claimed
+minima.
+\end{proof}
+
+The same minima hold for local width. The game section excludes
+$J+1$ even for ordinary tests. In the nonhalting case the other
+section excludes $G+1$ for positive tests. Componentwise compression
+into the respective excluded interval would be possible if every
+component used fewer than $n$ priorities in the first case or
+fewer than $m$ in the second. For state priorities this
+compression leaves all transition implications intact.
+
+Consider any algorithm that takes an ordinary test for an increasing
+language and always returns an equivalent positive test. Its output
+uses unboundedly many priorities even on inputs of ordinary and
+positive minimum three. Indeed, given a bound $b$ on those inputs,
+fix $n=3$ and $m>\max(3,b)$. Run the algorithm on the ordinary
+test of Theorem~\ref{thm:cost}. It returns at most $b$ priorities
+if the machine halts and at least $m$ otherwise, deciding halting.
+
 \section{Fixed points of the modal \texorpdfstring{$\mu$}{mu}-calculus}\label{sec:modal}
 
 The models remain full ordered binary trees. Use node-letter tests,
@@ -2358,7 +2560,7 @@ The gap therefore concerns the common interval even for formulas.
 
 \paragraph{Positive occurrences of the letter.}
 On full ordered binary trees with a single proposition $p$ encoding
-the letter, Theorem~\ref{thm:positive} holds verbatim for definability
+the letter, Theorems~\ref{thm:positive} and~\ref{thm:cost} hold verbatim for definability
 by a formula positive in $p$ at the prescribed index. In the translation
 from a positive test, use $\delta_0\lor(p\land\delta_1)$ in each
 one-step expression. Scalar elimination preserves positivity.
@@ -2371,6 +2573,13 @@ For a singleton interval the same translations apply with both
 terminal outcomes kept as constants, without using absorbing states
 of the missing parity. This argument uses the named successors of
 this section.
+
+For Theorem~\ref{thm:cost} the minimum block counts on dependency
+chains also equal the corresponding minimum widths. A smaller
+count would give a numbering in the excluded interval $J+1$ or
+$G+1$ by the inside-out construction above. Renumbering leaves
+positive occurrences of $p$ unchanged. This contrasts with
+Corollary~\ref{cor:gap}, where the minimum chain count is constant.
 
 \section{One relation and arbitrary branching}\label{sec:frames}
 
@@ -2651,7 +2860,9 @@ the resulting property on serial structures. It has a modal $J$-test
 if the machine halts.
 
 On functional unfoldings the presentations of $V_i^*$ restrict to
-ordinary alternating presentations of $V_i$. The certificate alphabets
+ordinary alternating presentations of $V_i$. When boxes and diamonds
+become named moves, keep the original clause indices, even for
+clauses that now coincide. The certificate alphabets
 and blocks above are those obtained by using these very presentations
 in Lemma~\ref{lem:decoder}. All quantifiers over realizations of a
 direction become trivial. Thus the restriction of $L^*$ is exactly
@@ -2816,6 +3027,64 @@ of $\varphi(p)\to\varphi(p\lor q)$ over the specified structures.
 Every pair of comparable valuations of $p$ arises this way.
 \end{proof}
 
+\paragraph{Arbitrary positive gaps on one relation.}
+Theorem~\ref{thm:cost} also holds for the minimum widths of common
+intervals in each of the four settings of Theorem~\ref{thm:frames},
+with just $p$. We give the details concerning the order on bases.
+
+On a fixed serial unfolding use the exposed subsets at word blocks
+of Section~\ref{sec:cost}. Keep all structural letters fixed when
+comparing two labellings. The path tests and subset construction
+of Section~\ref{sec:serialcover} now query the subsets directly.
+Thus $U'$ still has a positive $J$-test, and the two forced sets
+are modal with unrestricted priorities. For the upward cover in
+part~(i) take, on each word path, the bits of the supported lower
+vertices given by equality of remaining counts. Combine paths and
+argument occurrences by \eqref{eq:join}. This preserves inclusion
+when any of the sets of bits grows. At a marked game take all
+outcomes over the allowed markings on the unfolding, using the
+realization rules of Section~\ref{sec:serialcover}. Increasing
+the subsets retains every old marking. On original terms the
+selected sets are singletons contained in the possible sets, by
+induction on calls. This proves \eqref{eq:nomeet} on each fixed
+unfolding. For part~(ii) use the regular invariant in the
+successful-bit construction of Section~\ref{sec:serialcover}.
+Its only queries of the subsets are positive.
+
+On the common side structure of Section~\ref{sec:serialside}, read
+each independent slot by the existential $p$-query used above.
+The subset simulation of Section~\ref{sec:cost} uses these queries
+as the $p_r$, so again the exact subset is available at every use.
+The modified discrepancy search witnesses exactly a failure of
+the base order at some reachable point. Certificate correctness
+still checks all realizations, so \eqref{eq:nomeet} applies to
+the two projections on this very structure. This gives the same
+ordinary $J$ and positive $G$ upper bounds, and a positive $J$
+upper bound upon halting. For the selector use an ordinary root
+label and a diamond in direction $0$ to the chosen test. In the
+$W(J)$ test let the owner choose both direction and realization.
+The chain coding preserves all three bounds. On functional
+unfoldings this recovers precisely the two sections before the
+binary alphabet coding of Section~\ref{sec:cost}, using the
+restrictions of the modal certificate automata as the presentations
+of the two forced sets. Pullback therefore gives both lower bounds.
+The finite separating model argument applies to each candidate
+as before. The same renumbering argument as for named successors
+gives the corresponding minimum chain counts.
+
+At outdegree at most one the word construction also gives positive
+equivalents in both two-priority intervals for every formula monotone
+in $p$. If monotonicity is assumed only on finite structures, first
+apply the finite separating model argument to the implication with
+$q$ above, using one child slot. This extends monotonicity to all
+structures of outdegree at most one. Now in the finite-word and
+infinite-word automata for $[1,2]$, guess a smaller or equal bit
+at every step. Each successful run uses one guess per position and
+so gives a single valuation on the unfolding, even if repeated
+visits to a point of the original structure give different guesses.
+For $[0,1]$ complement both the answer and the input bit as in
+Theorem~\ref{thm:positive}.
+
 \section{What the finite checks establish}\label{sec:checks}
 
 The proofs above are analytic. The companion program compares finite
@@ -2860,24 +3129,31 @@ For positive recognition the program compares the ordinary forecast
 table and the positive Adam transition with their intended moves.
 It also checks monotonicity of the encoding on two small blocks
 with independently chosen monotone functions of the data bits.
+For Section~\ref{sec:cost} a separate two-block check compares
+support by fixed-tag guesses with direct downset inclusion. It
+intersects the downward closures of opposite signed words and
+checks that no member supports a lower vertex. It also tests
+strict inclusion between a base and a certificate projection.
 
 The combined examples use named successors. They do not implement
 the map from a machine description to the final automaton, the
-quantification over all candidate recognizers, or the full constructions
-on arbitrary structures in Theorem~\ref{thm:frames} and
-Corollary~\ref{cor:positiveframes}. No finite experiment
-establishes strictness or undecidability.
+quantification over all candidate recognizers, the constructions on
+arbitrary structures in Theorem~\ref{thm:frames} and
+Corollary~\ref{cor:positiveframes}, or the full arbitrary-gap
+construction. No finite experiment establishes strictness or
+undecidability.
 
 \section*{Formalization}
 
-The first stage of the Lean~4 formalization proves five of the fifteen
-numbered results (Lemmas~2.1, 2.2, 7.1 and~7.2 and Proposition~10.1)
-and two of the three separately numbered facts (Facts~4.2 and~5.2).
-The forecast construction in Lemma~7.2 uses at least three priorities.
-For each machine the development also establishes the two interval
-bounds and the exact minima in the binary language constructions.
+The accompanying Lean~4 development proves
+Lemmas~\ref{lem:strict}, \ref{lem:pair}, \ref{lem:positive}
+and~\ref{lem:forecasts}, Proposition~\ref{prop:modal} and
+Facts~4.2 and~5.2. For individual machines of the reduction it also establishes
+the interval bounds and the exact minima in
+Corollary~\ref{cor:gap} and Theorem~\ref{thm:positive}.
+The arbitrary gaps of Theorem~\ref{thm:cost} and their modal
+counterparts are outside this formalization.
 
-The other ten numbered results are only partially formalized.
 The Main Theorem remains open in Lean. The passage from individual
 languages to a reduction on finite descriptions requires the
 determinization in Fact~3.1, effective construction of the
@@ -3055,7 +3331,7 @@ Qian Peng and Peiwei Wu.
 Uniform decidability of the nondeterministic Rabin--Mostowski parity
 index problem for regular languages of infinite trees.
 Preprint, Zenodo, 2026.
-\doi{10.5281/zenodo.25762744}.
+\doi{10.5281/zenodo.25776852}.
 
 \bibitem{PWcost}
 Qian Peng and Peiwei Wu.
