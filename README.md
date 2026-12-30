@@ -4,7 +4,7 @@
 December 30, 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Earlier archived preprint](https://doi.org/10.5281/zenodo.25770987) · [Repository](https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees)
+v1.1.1 · [Zenodo, all versions](https://doi.org/10.5281/zenodo.25770137) · [Previous preprint, v1.1.0](https://doi.org/10.5281/zenodo.25776900) · [Repository](https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees)
 
 ## Result
 
@@ -55,6 +55,21 @@ The reduction uses neither a halting bound nor a supplied cover.
 The link to [nondeterministic index feasibility](https://doi.org/10.5281/zenodo.25762744)
 in Section 3 concerns the two-priority case only. The proof for three
 or more priorities is independent of that result.
+
+## Stage 1 of the Lean 4 formalization
+
+`Index-lean4-stage1-v111.tar.gz` contains the sources and verification
+records. Lean proves Lemmas 2.1, 2.2, 7.1 and 7.2, Proposition 10.1
+and Facts 4.2 and 5.2. These account for five of fifteen numbered
+results and two of three facts. The forecast lemma uses at least
+three priorities.
+
+The proofs give the index gaps for individual machines. The Main
+Theorem is open in Lean. In particular, the effective reduction to
+nondeterministic automata, determinization, the enumeration argument
+and the extension from canonical encodings to the full serial and
+finite-model results remain incomplete. See `SCOPE.md` in the archive
+for the status of each statement.
 
 ## Build and reproduce
 

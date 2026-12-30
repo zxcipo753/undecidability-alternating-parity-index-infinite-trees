@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the authors and manuscript if you use the companion verification software."
 type: software
+version: "1.1.1"
 title: "Undecidability of the Alternating Parity Index on Full Binary Trees"
 authors:
   - family-names: Peng

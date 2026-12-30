@@ -2868,9 +2868,27 @@ on arbitrary structures in Theorem~\ref{thm:frames} and
 Corollary~\ref{cor:positiveframes}. No finite experiment
 establishes strictness or undecidability.
 
+\section*{Formalization}
+
+The first stage of the Lean~4 formalization proves five of the fifteen
+numbered results (Lemmas~2.1, 2.2, 7.1 and~7.2 and Proposition~10.1)
+and two of the three separately numbered facts (Facts~4.2 and~5.2).
+The forecast construction in Lemma~7.2 uses at least three priorities.
+For each machine the development also establishes the two interval
+bounds and the exact minima in the binary language constructions.
+
+The other ten numbered results are only partially formalized.
+The Main Theorem remains open in Lean. The passage from individual
+languages to a reduction on finite descriptions requires the
+determinization in Fact~3.1, effective construction of the
+nondeterministic input automata and, for the upper bound, enumeration
+with decidable equivalence. The one-relation proofs cover canonical
+encodings. The construction on arbitrary serial structures and the
+finite-model argument remain to be formalized.
+
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \interlinepenalty=10000

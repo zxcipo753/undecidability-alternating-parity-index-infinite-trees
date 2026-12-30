@@ -12,9 +12,16 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For each fixed finite interval of at least three consecutive priorities, alternating index feasibility is complete for the recursively enumerable sets under computable many-one reductions. The input can be a nondeterministic parity automaton on full infinite ordered binary trees over two letters. The reduction uses well-founded substitution to turn a partition into separation, then predictions and two shared strategy certificates to prescribe the answer on every tree. For each n at least three, a family admitting alternating presentations in both [0,n] and [1,n+1] has minimum priority count n or n+1, and it is undecidable which count suffices. For increasing languages already given by an alternating test in the fixed interval, deciding whether an equivalent test can read the bit only positively in that interval is also recursively enumerable complete. The corresponding modal mu-calculus result concerns a common dependency-respecting priority interval. It extends to one relation without proposition letters, including finite structures of outdegree at most two. The positive definability result extends to the same structures with one proposition letter.",
+  "description": "For each fixed finite interval of at least three consecutive priorities, alternating index feasibility is complete for the recursively enumerable sets under computable many-one reductions. The input can be a nondeterministic parity automaton on full infinite ordered binary trees over two letters. The reduction uses well-founded substitution to turn a partition into separation, then predictions and two shared strategy certificates to prescribe the answer on every tree. For each n at least three, a family admitting alternating presentations in both [0,n] and [1,n+1] has minimum priority count n or n+1, and it is undecidable which count suffices. For increasing languages already given by an alternating test in the fixed interval, deciding whether an equivalent test can read the bit only positively in that interval is also recursively enumerable complete. The corresponding modal mu-calculus result concerns a common dependency-respecting priority interval. It extends to one relation without proposition letters, including finite structures of outdegree at most two. The positive definability result extends to the same structures with one proposition letter. The first stage of the Lean 4 formalization proves five of fifteen numbered results and two of three facts, with the effective reduction and the Main Theorem still open in Lean.",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "1.1.0"
+  "version": "1.1.1",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }
