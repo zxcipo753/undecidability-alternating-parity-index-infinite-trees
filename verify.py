@@ -3001,7 +3001,7 @@ def sign_bit_tests():
 
 
 def forecast_tests(exhaustive=False):
-    """Lemmas 62-63. Check the path guard and the restarted word game."""
+    """Check the path condition and the restarted word game."""
     trials = guarded = two = forced = projected = 0
     rng = random.Random(620063)
     # The three integer masks have the same semantic letter f.
@@ -3334,7 +3334,7 @@ def certificate_tests():
 
 
 def side_block_tests():
-    """Lemmas 62, 64 and Theorem 65. Compare the four fixed sides.
+    """Compare the four fixed sides in the total-language construction.
 
     Run an arbitrary alternating machine across the actual depth-two
     block. Its side and spare subtrees are given by truth vectors.
@@ -3740,6 +3740,109 @@ def modal_tests():
     return checked, variable_queries, repeated, outer, max(sizes)
 
 
+def branching_tests():
+    """Finite checks of the disjunction rule and the two modal operations.
+
+    A marking selects a direction. It never selects a realization of
+    that direction. Compare enumeration of markings with the games
+    in which a direction choice and its realization are separate moves.
+    """
+    sets = ((0,), (1,), (0, 1))
+    for width in range(1, 5):
+        for family in it.product(sets, repeat=width):
+            possible = {max(bits) for bits in it.product(*family)}
+            assert (1 in possible) == any(1 in s for s in family)
+            assert (0 in possible) == all(0 in s for s in family)
+
+    rng = random.Random(81603)
+    trials = varying = ambiguous = 0
+    for _ in range(240):
+        n = rng.choice((2, 3))
+        vertices = range(n)
+        owner = [rng.randrange(2) for v in vertices]
+        priority = [rng.randrange(1, 5) for v in vertices]
+        allowed = [rng.choice(sets) for v in vertices]
+        sons = {(v, i): tuple(rng.sample(vertices, rng.randint(1, n)))
+                for v in vertices for i in range(2)}
+        varying += any(len(row) > 1 for row in sons.values())
+        for side in (0, 1):
+            # E fixes Eve's directions and asks for all paths to win.
+            # A fixes Adam's directions and asks for one winning path.
+            def options(v):
+                return allowed[v] if owner[v] == side else (0, 1)
+
+            values = set()
+            for marking in it.product(*allowed):
+                edges = {}
+                for v in vertices:
+                    directions = (marking[v],) if owner[v] == side else (0, 1)
+                    edges[v] = sorted({w for i in directions for w in sons[v, i]})
+                values.add(0 in brute([1-side]*n, priority, edges)[0])
+
+            def split(pos):
+                v, i = pos
+                if i is None:
+                    return owner[v], priority[v], [(v, d) for d in options(v)]
+                return 1-side, priority[v], [(w, None) for w in sons[v, i]]
+
+            full = {v: sorted({w for i in options(v) for w in sons[v, i]})
+                    for v in vertices}
+            even = accepts((0, None), split)
+            path = 0 in parity([1-side]*n, priority, full)[0]
+            expected = (even, not path) if side == 0 else (path, not even)
+            assert (True in values, False in values) == expected
+            trials += 1
+            ambiguous += len(values) == 2
+    assert varying and 0 < ambiguous < trials
+    return trials, varying, ambiguous
+
+
+def positive_tests():
+    """Visible bits: forecasts, positive game moves and two small code blocks."""
+    moves = 0
+    for d, c, b0, b1 in it.product((False, True), repeat=4):
+        if not (d or c) or (d and c and b0 == b1):
+            # Bottom, top, or the excluded double agreement.
+            continue
+        b = (b0, b1)
+        h = tuple(d and c and b[1-i] for i in (0, 1))
+        r = tuple(d and (not c or b[1-i]) for i in (0, 1))
+        dirs = tuple(i for i in (0, 1) if d and (not c or not b[i]))
+        assert tuple(i for i in (0, 1) if r[i]) == dirs
+        for y in it.product((False, True), repeat=2):
+            direct = bool(dirs) and all(y[i] for i in dirs)
+            positive = (d and all(y)) or any(h[i] and y[i] for i in (0, 1))
+            assert direct == positive
+            moves += 1
+
+    # Two ordinary letters per block, each with its own position,
+    # followed by one data bit. Try every monotone function of the
+    # two data bits, separately for each pair of ordinary letters.
+    functions = [f for f in range(16)
+                 if all(not (f >> x & 1) or (f >> y & 1)
+                        for x, y in it.product(range(4), repeat=2) if x & y == x)]
+    assert len(functions) == 6
+    def evaluate(word, tables):
+        a, b = word & 3, (word >> 3) & 3
+        if not a or not b:
+            return 0
+        if a == 3 or b == 3:
+            return 1
+        pos = 2 * (a-1) + b-1
+        bits = ((word >> 2) & 1) + 2 * (word >> 5)
+        return tables[pos] >> bits & 1
+
+    comparisons = 0
+    for tables in it.product(functions, repeat=4):
+        values = [evaluate(word, tables) for word in range(64)]
+        for word, value in enumerate(values):
+            for i in range(6):
+                if not word >> i & 1:
+                    assert value <= values[word | 1 << i]
+                    comparisons += 1
+    return moves, comparisons
+
+
 def proof_tests(exhaustive):
     print("Parity games vs independent positional enumeration", graph_tests())
     print("Named trees (lassos, accepted, green, newly named, longest)", safra_tests())
@@ -3753,6 +3856,8 @@ def proof_tests(exhaustive):
     print("Side blocks (states, assignments, multicolor, strict, fixed labels)", side_block_tests())
     print("Total language (cases, outcomes, both errors, largest, positions)", total_language_tests())
     print("Modal translation (entries, updates, shared directions, nested, width)", modal_tests())
+    print("Modal markings (operations, branching graphs, ambiguous)", branching_tests())
+    print("Positive letters (moves, code comparisons)", positive_tests())
 
 
 def supplementary_tests():

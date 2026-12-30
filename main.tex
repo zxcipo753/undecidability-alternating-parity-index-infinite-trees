@@ -15,11 +15,11 @@
 \clubpenalty=10000
 \raggedbottom
 \newtheorem*{mainthm}{Main Theorem}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem*{corollary}{Corollary}
-\newtheorem*{fact}{Fact}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
 \newcommand{\Dir}{\{0,1\}}
 \newcommand{\Tree}{\mathcal{T}}
 \newcommand{\Val}{\operatorname{Val}}
@@ -36,7 +36,7 @@
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 
 \title{Undecidability of the Alternating Parity Index on Full Binary Trees}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 30, 2026}
 
 \makeatletter
@@ -48,25 +48,42 @@
 \maketitle
 
 \begin{abstract}
-Fix a finite interval $J$ of at least three consecutive priorities.
-Does a given regular tree language have an alternating parity automaton
-using only priorities in $J$? This problem is complete for the recursively
-enumerable sets under computable many-one reductions, even for input
-given by a nondeterministic parity automaton on full infinite ordered
-binary trees over two letters. We reduce blank-input halting to the
-existence of a regular invariant, encode the invariant by two tests on a
-regular domain, and recover both tests from a single separator by
-well-founded substitution. A cover with prescribed union then supplies
-predictions in a game whose winner is independent of the predictions.
-Two simultaneous strategy certificates turn this game into one language
-defined on every tree. Even with the starting parity left open, it is
-undecidable whether three or four priorities are necessary on a family
-for which these are the only possibilities. The fixed-interval result
-transfers to the dependency-sensitive alternation index of the modal
-$\mu$-calculus with separately named successors.
+For every fixed finite interval $J$ of at least three consecutive priorities,
+deciding whether a regular tree language has an alternating parity
+automaton with priorities in $J$ is complete for the recursively
+enumerable sets under computable many-one reductions. The input may be a
+nondeterministic parity automaton on full infinite ordered binary trees
+over two letters. For every $n\ge3$ there is a computable family
+with alternating presentations in both $[0,n]$ and $[1,n+1]$.
+The minimum number of priorities is $n$ or $n+1$. It is undecidable
+which suffices, even with the starting parity left open. For an
+increasing language given by an alternating $J$-automaton over
+$0<1$, deciding whether an equivalent $J$-automaton can read the
+letter only positively is also complete for the recursively
+enumerable sets.
+
+The reduction encodes a regular invariant of a machine computation
+by two tests on a common domain. The difficulty is to recover those
+tests from a recognizer whose answer is prescribed on every input.
+We let the tests predict moves in a game and use two shared strategy
+certificates to extract simultaneous constraints on any recognizer.
+Both problems remain complete for the modal $\mu$-calculus with a
+common dependency-respecting priority interval, on binary trees
+with named successors and on Kripke structures with one relation.
+For the latter, ordinary index feasibility needs no proposition
+letters and the positivity problem needs just one. Hardness persists
+on finite structures of outdegree at most two. At outdegree at most
+one, two priorities suffice for ordinary recognition.
 \end{abstract}
 
 \section{The index question}\label{sec:intro}
+
+Strictness of a hierarchy gives a language outside each level. How
+hard is it to tell whether a given language lies inside that level?
+For example, suppose an alternating automaton uses priorities
+$0,1,2,3$. Can an equivalent one use just $0,1,2$, with any number
+of states? We show that
+even this single step cannot be decided.
 
 A priority interval bounds the parity condition of an automaton while
 leaving the size of its finite control unrestricted. For an interval
@@ -82,17 +99,37 @@ test.
 Fix any finite interval $J$ of at least three consecutive priorities.
 Given a nondeterministic parity tree automaton over a two-letter alphabet
 on full infinite ordered binary trees, deciding whether its language is
-a $J$-language is recursively enumerable complete under computable many-one
-reductions. This holds in particular for $J=[0,2]$.
+a $J$-language is complete for the recursively enumerable sets under
+computable many-one reductions. This holds in particular for $J=[0,2]$.
 \end{mainthm}
 
 The answer must be correct on every tree. There is no promise on the tree
 being read. The same conclusion holds for general alternating input, and
 the fixed case rules out a uniform decision procedure. In
 Section~\ref{sec:total} we also give, for each $n\ge3$, a family on which
-the minimum number of priorities is $n$ or $n+1$ and deciding which is
-undecidable, even if either starting parity is allowed.
-Proposition~\ref{prop:modal} gives the precise modal formulation.
+the minimum number of priorities is $n$ or $n+1$. No algorithm can
+distinguish the cases, even if either starting parity is allowed.
+The binary-tree result gives a modal formulation with separate left
+and right successors (Proposition~\ref{prop:modal}). Extending the
+reduction to a single unrestricted relation requires a further argument.
+For instance, two existential tests of the same direction can choose
+different successors, possibly giving incompatible answers about the
+next letter. In Section~\ref{sec:frames} we aggregate answers over all
+realizations of a direction. When the machine halts, the resulting
+cover tests return a unique bit on valid terms and at least one bit
+on the enlarged domain. A valid term itself may allow either bit.
+Finite chains then encode letters and directions using one relation,
+even on structures of outdegree at most two.
+
+There is a further distinction between the two uses of a priority
+bound. Suppose that changing any set of input bits from $0$ to $1$
+preserves acceptance. Can we recognize the language in the given
+interval while using the bit only positively in every transition?
+Theorem~\ref{thm:positive} shows that the answer is always yes with
+one or two priorities and becomes undecidable at three. The reduction
+will expose certain game outcomes as ordinary bits. A negative query
+can then detect a missing certificate, while a positive automaton
+must cope with that possibility without seeing a zero.
 
 \subsection{Structure of the reduction}
 
@@ -130,8 +167,8 @@ implication about existence for the constructed instance.
 \[
 \begin{aligned}
  M\text{ halts}&\ \Longrightarrow\ \text{regular invariant}
- \ \Longrightarrow\ \text{partition}
- \ \Longrightarrow\ \text{cover}
+ \ \Longrightarrow\ \text{partition}\\
+ &\ \Longrightarrow\ \text{cover}
  \ \Longrightarrow\ L\text{ has a }J\text{-test},\\
  L\text{ has a }J\text{-test}&\ \Longrightarrow\ \text{cover}
  \ \Longrightarrow\ \text{separator}
@@ -144,8 +181,8 @@ Only $M$ and $J$ enter the effective construction. We give the game
 facts and presentation algorithms in Sections~\ref{sec:games}
 and~\ref{sec:present}. Sections~\ref{sec:words}--\ref{sec:cover} construct
 the cover instance. Sections~\ref{sec:prediction}--\ref{sec:total} remove
-the remaining freedom of choice. We retain the result numbers used for
-cross-reference with the companion checks.
+the remaining freedom of choice. Sections~\ref{sec:modal}
+and~\ref{sec:frames} treat the two modal settings.
 
 \subsection{Relation to earlier work}
 
@@ -159,42 +196,83 @@ trees whose every path satisfies a word condition~\cite{NWpath}.
 They also compute the nondeterministic index for languages presented
 by deterministic tree automata~\cite{NW}. Arnold and
 Niwi\'nski~\cite{AN} develop the fixed-point and game
-semantics of the $\mu$-calculus. The diagonal argument below is in the
-tradition of the strictness proof on binary trees~\cite{Arnold}.
+semantics of the $\mu$-calculus. Bradfield~\cite{Bradfield} proved
+strictness of its alternation hierarchy. Arnold~\cite{Arnold} gave a
+diagonal argument on binary trees. We give the form of that argument
+needed here, with the two opposite orientations of an interval of
+the same width.
 
 Facchini, Murlak and Skrzypczak~\cite[Section~5]{FMS} give an effective
-classification of the alternating index for game-automaton inputs. Our
-input may be a general nondeterministic automaton. Clemente and
-Skrzypczak~\cite{CS} decide separation by deterministic automata and by
+classification of the alternating index for game-automaton inputs.
+In a game automaton each direction occurs at most once in a
+transition. This matters even for nondeterministic input. Two alternative
+pairs can impose different obligations in the same direction. Our
+reduction allows this repetition. Clemente and
+Skrzypczak~\cite[Theorem~1]{CS} decide separation by deterministic automata and by
 game automata, including with a specified set of priorities.
 Theorem~\ref{thm:separation} allows every alternating $J$-test as a
-separator.
+separator. In the modal setting Lehtinen and Quickert~\cite{LQ}
+decide $\Sigma_2^\mu$ definability for $\Pi_2^\mu$ input.
+Theorem~\ref{thm:frames} concerns every target interval of width at
+least three and permits unrestricted input. Restrictions on the models
+can change the hierarchy itself. For example, Lehtinen and
+Lhote~\cite{LL} obtain collapses on classes of unordered trees
+of bounded Cantor--Bendixson rank. Here the domain is the full infinite binary tree, with no
+restriction on the labelling.
 
 Barcel\'o, Figueira and Morvan~\cite[Section~4]{BFM} augment machine
 configurations with two unary strings $a^n$ and $b^n$ of equal length
 that grow together. They use two tagged copies of each configuration
 to reduce regularity of the reachable set to regular graph coloring.
+Cuvelier and Morvan~\cite[Lemma~5.4]{CM} prove that separating two
+vertices of an automatic graph by a regular union of components is
+hard for the recursively enumerable sets. Padding gives the length-preserving invariant
+problem used here. We give the deduction and a direct construction
+in Section~\ref{sec:words}. The latter also bounds the halting time
+in terms of a separator in Section~\ref{sec:independent}.
+
 Arnold, Michalewski and Niwi\'nski~\cite[Theorem~16]{AMN} exhibit
 disjoint tree languages at each alternating level $\Sigma_n$, $n\ge2$,
-with no $\Delta_n$ separator. Neither work gives the regular invariant
-of Section~\ref{sec:words}, which requires membership to agree across
-every edge of a symmetric, length-preserving relation, or the effective
-reduction from its existence to the alternating index of a total tree
-language. Our proof uses neither result as a lemma.
+with no $\Delta_n$ separator. Here we need a family in which
+\emph{existence} of a separator at one specified index encodes
+halting. We then have to recover the choices left to a separator
+from an automaton for a language specified on every tree.
 
 Kuperberg, Niwi\'nski, Parys and Skrzypczak~\cite[Theorem~7.1 and
 Section~8]{KNPS} prove undecidability for extensions of monadic
-second-order logic by index quantifiers on trees. They distinguish the
-case of a single index quantifier without parameters. Here the decorations
-and game bits are all parts of one varying input tree. One finite machine
-must handle all of them. We use no logical undecidability theorem.
+second-order logic by index quantifiers on trees. Their tree result
+allows parameters and holds even for a deterministic
+safety quantifier. They single out one application without parameters.
+Our problem has precisely this latter quantifier pattern with an
+alternating target. The decorations and game bits are all parts of one
+varying input tree, and one finite machine must handle all of them.
 
-Our preprint~\cite{PW} addresses the index problem with a
-\emph{nondeterministic output} automaton. The present undecidability
-reduction has no dependency on the nondeterministic output index problem.
-Converting an unrestricted presentation to a nondeterministic
-\emph{input} need only preserve its language. We prove this conversion
-below without any requirement on the resulting priorities.
+For \emph{nondeterministic output}, Colcombet and L\"oding~\cite{CL}
+reduce index feasibility to uniform universality for distance-parity
+automata. Idir and Lehtinen~\cite[Theorem~1]{IL} characterize it by a
+uniform bound in games on a guidable input. Requiring the \emph{output}
+to be guidable gives a different decision problem solved by
+Niwi\'nski and Skrzypczak~\cite[Theorem~12]{NS}.
+Our preprints on nondeterministic feasibility~\cite{PW} and on
+boundedness for an automaton with a fixed list of counters~\cite{PWcost}
+concern these uniform bounds. A bound on one given machine and a
+search over all alternating transition systems have different
+quantifiers. Our completeness proofs use neither decision procedure.
+The conversion to nondeterministic \emph{input} below has no constraint
+on the resulting priorities.
+
+Fontaine and Venema~\cite[Theorem~4.5, Definition~4.8 and
+Proposition~4.10]{FV} give a positive formula for every modal
+$\mu$-calculus formula monotone in a proposition letter. Their
+positive rewriting of an already disjunctive automaton keeps its
+priorities. For general input the proof first passes to disjunctive
+form, with no guarantee of preserving the index. See also the
+coalgebraic Lyndon theorem of Enqvist and
+Venema~\cite[Theorem~5.4]{EV}. Kuperberg~\cite[Theorem~6.1]{K}
+proves undecidability of positive first-order definability for regular
+languages of finite words. Our question concerns infinite trees and
+asks to preserve a given priority interval, even when an ordinary
+test in that interval is supplied.
 
 \section{Parity games and two game facts}\label{sec:games}
 
@@ -209,8 +287,8 @@ be represented by absorbing loops of the winning parity.
 
 \subsection{Positional determinacy}
 
-We need positional strategies even on infinite, finitely branching
-arenas. In a total such arena each player has a single positional
+We recall the attractor argument for infinite arenas~\cite{Zielonka},
+allowing arbitrary branching for Section~\ref{sec:frames}. In a total arena each player has one positional
 strategy winning simultaneously on that player's winning region, and
 the two regions partition the arena.
 
@@ -235,15 +313,22 @@ stays in $Z$, since allowing a move to a position won by $p$ would
 contradict winning. Also $p$ cannot move out of the subarena.
 Permanently remove the $\bar p$-attractor of $Z$ in $S$ and repeat.
 
-At a limit stage intersect the surviving arenas. In the original arena
-all moves of $\bar p$ at a surviving vertex stay among the survivors,
-and $p$ retains at least one such move. The latter assertion at a limit
-uses the nested nonempty subsets of a finite successor set. Thus each
-stage is well defined. Nonempty deletions must stop by cardinality.
-On each deleted layer $\bar p$ uses the attracting strategy and then
-the strategy on $Z$. If play leaves the arena of that stage, it enters
-a strictly earlier deleted layer. This can happen only finitely often
-by well-foundedness of the ordinals.
+At a limit stage take the union of all previously deleted layers
+and close it under the $\bar p$-attractor in the original arena.
+Remove this closure, recording its new vertices as a further layer.
+This extra step matters for infinite branching. A $p$-vertex may lose
+its last available choices at a limit without losing all of them at
+any earlier stage. After closure the survivors form a total subarena,
+closed under all moves of $\bar p$. The same invariant holds after
+each successor deletion by the attractor rule.
+
+Nonempty successor deletions must stop by cardinality. On a successor
+layer $\bar p$ uses the attracting strategy and then the strategy on
+$Z$. A move outside the arena of that stage enters an earlier layer.
+On the extra part of a limit layer the attracting strategy reaches
+an earlier layer in finite time. A play can change layers only finitely
+often by well-foundedness of the ordinals. Thus the combined positional
+strategy wins on the whole deleted region.
 
 On the final surviving arena the lower game is entirely won by $p$.
 Use its strategy outside $A$, attract to priority $d$ in $A$, and at
@@ -293,7 +378,6 @@ Eve. A $K$-test for $W(K)$ has a single control with move priorities.
 It emits the current priority and takes the disjunction of the two
 directions at $\Ev$, their conjunction at $\Ad$.
 
-\setcounter{theorem}{28}
 \begin{lemma}[Strictness]\label{lem:strict}
 For $J$ containing both parities and $I=J+1$, the language $W(I)$
 has no $J$-test.
@@ -562,6 +646,46 @@ Enumerating all finite $J$-tests and checking equivalence therefore
 semidecides the index problem. The same argument applies to finite
 tuples of candidates with regular inclusions or exclusions as constraints.
 
+\subsection{What happens below three priorities}\label{sec:small}
+
+With the terminal convention of Section~\ref{sec:games}, an even
+singleton gives precisely the closed regular languages in the topology
+of finite prefixes. Indeed, rejection then requires Adam to force a
+losing terminal. His strategy tree up to that terminal is finitely
+branching with no infinite branch, hence finite. This gives an open
+neighbourhood of rejected trees. Conversely, in an NPTA for $L$ retain
+only states from which some tree is accepted and transitions among
+them. If the initial state is lost, use $\bad$. Otherwise make all
+priorities even. A run now certifies that every finite prefix extends
+to a member of $L$, by grafting accepted trees at its frontier. In
+the other direction such extensions give partial runs of arbitrary
+depth, and finite branching gives a run. Thus the new language is
+the closure of $L$. Equivalence decides closedness, and duality treats
+an odd singleton and open languages.
+
+For $[1,2]$, alternating feasibility is exactly nondeterministic
+\Buchi{} feasibility. We recall the breakpoint argument in our
+convention (see also~\cite[p.~221]{CKLV}). Guess Eve's tables as above.
+Along each branch
+keep the current set $S$ of reachable states and a subset $O$ still
+owing a visit to a state of priority $2$. Start with
+$(S,O)=(\{q_*\},\varnothing)$. For the chosen direction let $R$ be
+the table relation and $G$ the set of priority-$2$ states. Update by
+\[
+ S'=R[S],\qquad O'=R[T]\setminus G,\qquad
+ T=\begin{cases} S & O=\varnothing,\\ O & O\ne\varnothing.\end{cases}
+\]
+Require $O=\varnothing$ infinitely often on every branch. If a trace
+eventually avoids $G$, the next new round can never finish. Conversely
+an unfinished round gives arbitrarily long continuations avoiding
+$G$ from a finite reachable set, hence an infinite bad trace. These
+are nondeterministic \Buchi{} transitions, including the case of an
+empty reachable set. The converse inclusion is immediate. By duality,
+$[0,1]$ asks the same nondeterministic \Buchi{} question for the
+complement. Thus a decision procedure for that question, in particular
+the one stated in~\cite{PW}, settles both orientations. This last
+inference is separate from the hardness proof for longer intervals.
+
 \subsection{Two letters and the parity convention}\label{sec:alphabet}
 
 For a finite alphabet $\Sigma$, choose $b\ge1$ with $2^b\ge|\Sigma|$,
@@ -587,11 +711,10 @@ of the unrestricted input when converting that presentation.
 
 \section{Word invariants and partition on a domain}\label{sec:words}
 
-\setcounter{theorem}{51}
 \begin{theorem}[Partition on a promise]\label{thm:partition}
 Fix $J$ containing both parities. Given regular $S,T\subseteq D$ with
 $D$ regular and $S\cap T=\varnothing$, it is recursively enumerable
-and undecidable whether there are $J$-languages $C_0,C_1$ such that
+complete to decide whether there are $J$-languages $C_0,C_1$ such that
 \begin{equation}\label{eq:partition}
  S\subseteq C_0,\quad T\subseteq C_1,\quad
  D\subseteq C_0\cup C_1,\quad D\cap C_0\cap C_1=\varnothing .
@@ -667,6 +790,24 @@ such that
  S_0\subseteq K,\qquad K\cap T_0=\varnothing,\qquad
  xRy\ \Longrightarrow\ (x\in K\iff y\in K).
 \end{equation}
+
+For general synchronous data the hardness of \eqref{eq:invariant}
+already follows from Cuvelier and Morvan~\cite[Lemma~5.4]{CM}.
+Take their automatic graph and vertices $s,t$. Pad each vertex
+$x$ by any number of copies of a fresh symbol $\#$. Link padded
+copies of adjacent vertices in both directions whenever their
+total lengths agree. A synchronous automaton reads
+padding in the shorter coordinate after that word ends and allows common
+padding after both end. Require all copies of $s$ to be in the
+invariant and all copies of $t$ to be out. A regular union of
+components lifts by appending $\#^*$. Conversely, retain a vertex
+$x$ if infinitely many of its padded copies are accepted. This is
+a regular test on $x$, since the state after $x$ determines the
+eventual cycle on $\#$. Adjacent vertices agree at every sufficiently
+large common total length, so this test is constant on components.
+
+We prove the equivalence directly for the particular graph above.
+Its two tally fields will also give a quantitative obstruction.
 
 \begin{fact}
 Such a regular invariant exists exactly when $M$ halts.
@@ -784,8 +925,11 @@ gives regular word tests in the ordinary order. They partition the legal
 words and respect the labels, so restricting to tag zero gives
 \eqref{eq:invariant}. The machine must halt.
 
-Enumeration of pairs and checking \eqref{eq:partition} gives recursive
-enumerability. Finally the upward closure of either labelled set alone
+The map from blank-input halting is computable and preserves both
+answers. Every recursively enumerable set reduces to this halting
+problem by hardwiring an input into its recognizer and looping on
+rejection. Enumerating pairs and checking \eqref{eq:partition} gives
+recursive enumerability. Finally the upward closure of either labelled set alone
 always yields a one-sided $J$-separator by the same construction.
 Distinct lower words are incomparable, so this closure avoids the other
 labelled set. The fixed block structure gives the shape assertion.
@@ -803,7 +947,7 @@ can also exclude the partition supplied by the invariant.
 
 \begin{theorem}[Alternating separation]\label{thm:separation}
 For each fixed interval $J$ with $|J|\ge3$, the following problem is
-recursively enumerable and undecidable. Given disjoint regular tree
+recursively enumerable complete. Given disjoint regular tree
 languages $P,N$, does one $J$-test accept every member of $P$ and
 reject every member of $N$?
 \end{theorem}
@@ -934,7 +1078,7 @@ the fixed-marking transition for that guess. Use the fixed-marking
 test for the desired outcome, true or false. Navigation carries the
 least priority. On valid terms the verifying guess is unique by
 well-founded induction, and every play makes only finitely many calls.
-These are two $J$-tests. The test for $1$ separates $P$ from $N$.
+This gives two $J$-tests. The test for $1$ separates $P$ from $N$.
 It may change its answer on a neutral leaf when the partition changes,
 and the change may affect arbitrarily many enclosing operations.
 
@@ -1059,11 +1203,10 @@ enumerability.
 
 \section{A cover with prescribed union}\label{sec:cover}
 
-\setcounter{theorem}{56}
 \begin{theorem}[Prescribed union]\label{thm:cover}
 For every fixed interval $J$ with $|J|\ge3$, given a $J$-test for $U$
 and presentations of disjoint regular $V_0,V_1\subseteq U$, existence
-of a cover \eqref{eq:cover} is recursively enumerable and undecidable.
+of a cover \eqref{eq:cover} is recursively enumerable complete.
 Equivalently one can require $J$-languages $M_0,M_1$ with
 \[
        M_0\cup M_1=U,\qquad M_0\cap V_0=M_1\cap V_1=\varnothing .
@@ -1111,7 +1254,6 @@ partition. Calling the tests for $0,1$ respectively $X_0,X_1$ gives
 exactly \eqref{eq:cover}. Enumeration proves the upper bound.
 \end{proof}
 
-
 \subsection{Why independent arguments do not suffice}\label{sec:independent}
 
 For a cover in the $M_i$ convention, the relation
@@ -1128,9 +1270,10 @@ $V_0\times V_1$. If $B$ has a $J$-test, the specific language
 \[
                    K_B=\{x:\exists y\in V_1\ B(x,y)\}
 \]
-is a $J$-separator of $P$ from $N$. It has an unrestricted presentation
-of effectively bounded size from the supplied presentations of $B$
-and the instance. No total effective choice of regular relations on
+is a $J$-separator of $P$ from $N$. The given presentations of $B$ and the instance yield an effective
+unrestricted presentation of $K_B$. If any such presentation of $K_B$
+has $m$ states, then $M$ halts in fewer than
+$\binom{m}{\lfloor m/2\rfloor}$ steps. No total effective choice of regular relations on
 all machines can meet these conditions, including $J$-recognizability,
 on every halting instance.
 \end{proposition}
@@ -1151,8 +1294,12 @@ unrestricted presentation was supplied.
 We give the size argument needed for the last claim. Suppose that
 a \emph{fixed language} $K$ separating $P,N$ has an unrestricted
 presentation $B_0$ with $m$ states and also some $J$-presentation
-$B_1$ of unknown size. We show that $M$ cannot execute more than
-$2^{2^m}$ steps before halting.
+$B_1$ of unknown size. For every $h$ such that $M$ executes $h$ steps, we claim
+\begin{equation}\label{eq:antichain}
+                h+1\ \le\ \binom{m}{\lfloor m/2\rfloor}.
+\end{equation}
+The point is that even an unrestricted presentation of this particular
+separator bounds the computation, without a size bound on $B_1$.
 
 A context has an arbitrary nonempty family of pairwise incomparable
 holes, possibly infinite. Insert the same tree into all holes. On
@@ -1190,17 +1337,27 @@ It follows that the two component classes used to extract the
 partition can be tested positively using $B_1$, while their answers
 on valid terms are determined by the $B_0$ vector alone. Choose the
 marker pair for the extracted $J$-tests as in
-Theorem~\ref{thm:partition}. On those fixed games, reading a tag-zero
-word backwards computes the $B_0$ vector with at most $2^m$ states.
-The leaf header is just a fixed final map. The component of the result
-on valid words is determined by that vector. Extend this decision
-arbitrarily at unused vectors. Reversing and determinizing gives at
-most $2^{2^m}$ states in the forward direction, with the correct
-invariant answers on all vertices of $W'$. No validity test is needed
-off $W'$. The loop deletion proof uses only legal vertices. If the
-machine could take more steps than this bound, choose a longer
-computation prefix on a sufficiently large tape and repeat that proof
-to obtain a contradiction.
+Theorem~\ref{thm:partition}. Use those fixed markers in the tag-zero encoding of the ordinary
+configuration reached after $h$ steps, choosing a sufficiently long
+tape and both capacities greater than $h$. The extracted class is
+the invariant class of the start.
+
+Cut the encoding at each of the $h+1$ block boundaries along the
+first run of $h$ ones, including both ends. Record the set of winning
+states of $B_0$ on each continuation. If two sets were comparable,
+delete the intervening blocks. The unchanged prefix, including the
+leaf header, transports that comparison to the two whole terms by
+disjoint substitution. Both are valid, since a spare zero keeps the
+shortened field nonempty. Their classes are comparable and hence
+in the same component. The shorter word would therefore have the
+invariant answer, although its unequal counts give a checking path
+to $T_0$. This is impossible.
+
+The recorded sets form an antichain. In a uniformly random ordering
+of the $m$ states, a given set of size $r$ occurs as an initial
+segment with probability $1/\binom mr$. These events are disjoint
+for incomparable sets. Summing proves \eqref{eq:antichain}, including
+the case $h=0$.
 
 A total procedure prescribing $B$ would therefore compute an
 unrestricted automaton for $K_B$ and a time bound valid whenever $M$
@@ -1271,7 +1428,6 @@ on every Boolean assignment to the colored successor atoms
 $(e,q,k)$. Here $k$ is the move priority. This is stronger than
 monotonicity of the language.
 
-\setcounter{theorem}{61}
 \begin{lemma}\label{lem:positive}
 The language $F$ is increasing in the letter order and has no
 positive $J$-presentation in that order.
@@ -1330,7 +1486,6 @@ different lower disjuncts at that child in $B'$, although no single
 lower letter satisfies both. The two implications avoid any such
 consistency assumption.
 
-
 \subsection{Positive use of forecasts}
 
 At Adam nodes consider the Boolean predicates in the table. Write
@@ -1362,9 +1517,14 @@ it is always false. In the \Buchi{} test for a path violation one may
 take credit for an $\free$ occurrence only by verifying it. Skipping
 the opportunity is always allowed. Thus dualization queries $C$
 only positively and gives a co-\Buchi{} check of \eqref{eq:path}.
-Equivalently, implement the violation in $J+1$ with a \Buchi{} pair
-and separate calls to the dual of $C$. Dualize the whole and translate
-the priorities down by two to $J$.
+More explicitly, let Adam propose the violating path, its odd ceiling
+and the cutoff. Each time he claims a free occurrence at an Adam node,
+Eve may either challenge by testing $C$ or let the monitor proceed.
+Use the higher odd priority on each completed pair and the lower even
+priority otherwise. An infinite violation can sustain every challenge
+against Eve and complete infinitely many pairs. In the absence of a
+violation Eve can challenge the first false claim, and an honest play
+completes only finitely many pairs.
 
 For the modified game take an odd $a$ and the next even $a+1$ in
 $J$. Use the nondeterministic word test for even maximum recurrence.
@@ -1425,7 +1585,6 @@ At $\free$ no nonempty forecast set is included in both singleton
 sets at the upper letters. Positivity in the displayed predicates
 therefore does not supply the four transition implications of
 Lemma~\ref{lem:positive}.
-
 
 \section{Common certificates and a total decoder}\label{sec:decoder}
 
@@ -1643,7 +1802,6 @@ In particular there is a single lower side for $\stopper$ below
 not justify \eqref{eq:positive}.
 \end{proof}
 
-
 \section{The total index reduction and completeness}\label{sec:total}
 
 \begin{theorem}[Total language]\label{thm:total}
@@ -1717,7 +1875,6 @@ and \eqref{eq:total} handles all remaining cases. Hence this is a
 $J$-test for $L$, including on inputs with missing, contradictory
 or invalid certificates.
 
-
 \subsection{From a test to a cover}
 
 Assume there is no cover, but a $J$-test $B$ recognizes $L$. Use
@@ -1766,11 +1923,9 @@ Section~\ref{sec:alphabet}, and convert the unrestricted presentation
 to an NPTA. The interval question is preserved in both directions.
 Every step of this construction terminates without a halting bound.
 
-Every recursively enumerable set reduces to blank-input halting.
-Given an input, build it into a recognizer which halts exactly upon
-acceptance, looping also in case of rejection. The construction
-above maps halting to feasibility, proving many-one hardness in the
-claimed direction. Section~\ref{sec:enumerate} gives recursive
+The construction maps blank-input halting to feasibility, so
+Theorem~\ref{thm:partition} and the subsequent reductions give
+many-one hardness in the claimed direction. Section~\ref{sec:enumerate} gives recursive
 enumerability. This also proves the Main Theorem.
 \end{proof}
 
@@ -1783,60 +1938,204 @@ Enumerating them and testing equivalence would decide feasibility.
 
 \subsection{Leaving the starting parity open}\label{sec:gap}
 
-\begin{corollary}[One priority of uncertainty]
-For each fixed $n\ge3$ there is a computable family of alternating
-automata over two letters with priorities in $[0,n]$ such that the
-least number of priorities in any equivalent alternating automaton
-is either $n$ or $n+1$. It is $n$ exactly for the halting instances.
-In particular distinguishing three from four priorities is undecidable
-even when the starting parity is free.
+\begin{corollary}[One priority of uncertainty]\label{cor:gap}
+Let $J=[i,j]$ have width $n\ge3$ and put $I=J+1$.
+The languages $L_M$ of Theorem~\ref{thm:total} have effective
+alternating presentations in \emph{both} $[i,j+1]$ and $[i+1,j+2]$.
+None has an $I$-test. The least number of priorities with either
+starting parity allowed is $n$ if $M$ halts and $n+1$ otherwise.
+Thus distinguishing three from four is undecidable even given
+presentations in both $[0,3]$ and $[1,4]$.
 \end{corollary}
 
 \begin{proof}
-Take $J=[0,n-1]$ and $I=[1,n]$. The product-alphabet language $L$
-above always has an effective alternating presentation in $[0,n]$.
-Indeed $D,C,B_i$, collision, the two global tests and the path
-condition on visible ordinary letters use $J$. The modified game
-uses $I$. To simulate an ordinary letter, Boolean combinations of
-the side tests need at most $J$ and their duals in $I$. These tests
-never return. The unrestricted priorities of $V_i$ are data for a
-trace check which itself uses a co-\Buchi{} pair. Thus no further
-control priorities are necessary.
+Consider the construction before the two-letter coding. All tests
+for the side predicates $D,C,B_i,\Col$, the two global checks and
+the path condition on visible letters use $J$. Their duals can use
+$I$. The modified game uses $I$. To read an ordinary letter the
+simulation queries Boolean combinations of the side predicates.
+A play that enters such a query never returns. In particular the
+priorities of the machines for $V_i$ are only data for a trace
+check using a co-\Buchi{} pair.
 
-Make a tagged language with a fresh root choosing either $L$ or
-$W(J)$ on the left subtree. Use a common product alphabet with the
-appropriate projection, and ignore the right subtree. A common
-interval for the two summands suffices for the tagged language by a
-single initial choice determined by the tag. Conversely fix the tag,
-the unused coordinates and the right subtree. Evaluation of the
-finite header gives each section in the interval of any presentation
-of the tagged language.
+Use disjoint copies of the controls, move priorities and
+least-priority navigation within each part. Thus the internal moves
+of each strongly connected component use priorities from $J$ or
+from $I$. This is the component condition
+$\mathrm{Comp}(i,j)$ of~\cite[Definition~5.3]{FMS}, expressed in
+our priority convention. For state priorities store the incoming
+move priority. In a component containing a cycle each such stored
+priority then comes from an internal edge, and an acyclic singleton
+poses no restriction. In the binary coding one may repeat the source
+priority while reading a block. This gives the first interval.
+For the second, use the usual component rescaling, shifting the $J$
+parts by two and leaving the $I$ parts unchanged. Every infinite play
+eventually stays in one component, so its result is unchanged.
 
-The language $W(J)$ has no $I$-test. Otherwise on games with priorities
-in $I+1=J+2$ subtract two from the input priorities and run that
-test. This would be an $I$-test for $W(I+1)$, contradicting
-Lemma~\ref{lem:strict} with target $I$.
+The lower bound is already present in the collision rule. Make the
+root the only Adam node of the skeleton. In its side, put a fixed
+winning marker and a variable game $g$ at two different base slots
+of the first block. There are at least two symbols in the term
+alphabet. Make every other bit false, including all bits in later
+blocks. If $g\in W(J)$, the collision makes this side top. Otherwise
+it is bottom, since the base is missing at the next block and both
+certificate tracks are empty. Hence the answer is exactly $W(J)$
+on the variable slot. Fixing everything else and evaluating the
+finite prefix to that slot gives a test for $W(J)$ in any interval
+containing both parities in which $L$ has a test.
 
-For any automaton with at most $n$ priorities, list the used priorities
-in order and merge successive entries of equal parity. The order of
-the resulting groups and the parity of each recurring maximum are
-preserved. Renumber the alternating list consecutively starting at
-$0$ or $1$ according to its first parity. It fits in $J$ or $I$.
-If there are fewer than $n$ entries it fits in $I$ in either
-orientation, starting at $1$ or $2$. Thus the $W(J)$ section forces
-at least $n$ priorities and rules out $I$. Any presentation with $n$
-priorities therefore gives a $J$-test of $L$. If $M$ halts, both
-summands already have $J$-tests. Otherwise the bound $n+1$ is exact.
-The two-letter coding preserves every interval in this argument.
+But $W(J)$ has no $I$-test. On games with priorities in $I+1=J+2$
+one could subtract two from the input priorities and run such a test,
+contradicting Lemma~\ref{lem:strict} for target $I$. The coding in
+Section~\ref{sec:alphabet} preserves all the intervals just used.
+
+List the used priorities of any presentation in order and merge
+successive entries of equal parity. Renumber the resulting alternating
+list consecutively, preserving the parity of its first entry. This
+preserves the parity of each recurring maximum. With at most $n$
+entries the list fits in $J$ or $I$. With fewer than $n$ it always
+fits in $I$, starting at $i+1$ or $i+2$. Since $I$ is excluded, a
+presentation with at most $n$ priorities must have exactly $n$ and
+yield a $J$-test. Theorem~\ref{thm:total} proves the claim.
 \end{proof}
 
-The $[0,n]$ bound here is on the supplied \emph{alternating}
+Define the \emph{local width} of a language as the minimum, over its
+alternating presentations with state priorities, of the largest number
+of distinct priorities in any one component. In this family it is
+always $n$.
+If every component of some presentation used at most $n-1$ priorities,
+one could compress each component separately into $I$, starting at
+$i+1$ or $i+2$. This contradicts the same lower bound. The undecidable
+choice concerns a single interval common to all components.
+
+For $i=0$ the $[0,n]$ bound here is on the supplied \emph{alternating}
 presentation. Conversion to nondeterministic input preserves the
 language and the question about the minimum, with no such claim for
 the priorities of the converted input.
 
+\subsection{Positive recognition in the same interval}\label{sec:positive}
 
-\clearpage
+The distinction between an increasing language and a positive
+transition in Section~\ref{sec:prediction} also gives an index
+problem with a different input promise. Order the letters $0<1$
+and compare trees pointwise. Call a test \emph{positive in the
+letter} if at every state its transition on $0$ implies its
+transition on $1$ on all assignments to the successor atoms. We
+use state priorities, or retain colours on the atoms for move
+priorities. Equivalently, writing $p$ for the current bit, we may
+use $p$ only positively. Indeed the transition can be written
+$\delta_0\lor(p\land\delta_1)$. Such tests recognize increasing
+languages by the clause simulation of Lemma~\ref{lem:positive}.
+
+Without an index constraint an increasing regular tree language
+always has a positive test. Convert to a nondeterministic automaton
+and let it guess a smaller or equal letter at each node. A run uses
+one guess per node, so acceptance gives a single smaller or equal
+accepted tree. This argument need not preserve the interval.
+
+\begin{theorem}[Positive recognition]\label{thm:positive}
+Fix $J=[i,j]$ of width $n\ge3$. Given an alternating $J$-test on
+binary-labelled full binary trees recognizing an increasing language,
+it is recursively enumerable complete to decide whether there is an
+equivalent $J$-test positive in the letter. On the hard family the
+ordinary minimum is $n$, and the positive minimum is $n$ or $n+1$,
+allowing either starting parity. For intervals of width one or two
+every increasing language given by a test in the interval admits
+a positive test in that interval.
+\end{theorem}
+
+\begin{proof}
+Keep the ordinary game coordinate of Section~\ref{sec:total} and
+replace the second coordinate by a bit $p$. At every designated
+marker root read $p$ directly in place of the answer to its $J$-game.
+All other bits are ignored. Denote this language by $H$. For now
+positivity concerns only $p$, with the ordinary coordinate fixed.
+
+\emph{An ordinary $J$-test without a cover.}
+The predicates $\Col,D,C,B_i$ still have tests positive in $p$ in
+$J$, by using the visible bit at each query. On collision-free sides
+we can also check $\neg C$ in $J$ if negative bit tests are permitted.
+Either some certificate track has a missing letter at a finite
+address, or a full track has a bad trace. Guess a missing letter
+position and test all its bits for zero, or guess a bad trace by
+the \Buchi{} test of Section~\ref{sec:decoder}. On a partial track
+a failed trace guess is harmless since a missing position suffices.
+Use $H_i=D\land C\land B_{1-i}$ as before, but now put
+\[
+                  R_i=D\land(\neg C\lor B_{1-i}).
+\]
+This enables both forecasts at $\free$, only $i$ at $\force_i$
+and none at $\stopper$. Thus Lemma~\ref{lem:forecasts} and the
+two exceptional checks give an effective $J$-test for $H$ in all
+instances. This is where direct access to a zero matters.
+
+\emph{Positive tests.}
+With a cover use \eqref{eq:predicates} instead. All guesses of
+track letters are verified by true bits, so this gives a positive
+$J$-test. Conversely, given such a test for $H$, substitute the
+$J$-game test for $p$ at a marker root, and false elsewhere.
+The finite block layout tells the control which case applies.
+The game check starts at the current node by inlining its first
+transition. It never returns, so even if another obligation continues
+below that node the interval is preserved. The resulting test recognizes
+$L$ before binary coding. By Theorem~\ref{thm:total} the machine halts.
+
+Even without a cover we have a positive test using one more priority.
+Keep the positive path check with $C$ from Lemma~\ref{lem:forecasts}.
+In the modified game, if $Y_e$ denotes the continuation in direction
+$e$ with the current game priority, use at an Adam node
+\[
+      (D\land Y_0\land Y_1)\ \lor\ (H_0\land Y_0)\
+                   \lor\ (H_1\land Y_1).
+\]
+At $\free$ this leaves both moves to Adam, at $\stopper$ it fails,
+and at $\force_i$ it reduces to $Y_i$ by absorption. The game
+uses $I=J+1$ and the checks use $J$. This positive presentation
+in $[i,j+1]$ proves in particular that $H$ is increasing.
+
+\emph{Counting priorities and removing the auxiliary alphabet.}
+Add a root selector in the ordinary coordinate, choosing on the left
+subtree either $H$ or the ordinary game $W(J)$, the latter ignoring
+$p$. Use projections of a common finite ordinary alphabet. This
+preserves the ordinary $J$ upper bound and both positive upper bounds
+when available. Fixing the selector and the unused data recovers
+each section by a finite expansion, preserving positivity in $p$.
+The game section excludes $I$ even for ordinary tests, as in
+Corollary~\ref{cor:gap}.
+
+For each ordinary letter reserve one bit position in a block, and
+reserve one more for $p$. Use the left-chain layout of
+Section~\ref{sec:alphabet}. Require at least one ordinary position
+to be set in every block. Subject to this requirement accept if
+some block has two such positions set. Otherwise simulate the selected
+language with the indicated ordinary letters and bits. The first
+check is a universal traversal and the second a finite search, both
+positive. On the remaining inputs one may guess the ordinary letter
+by testing its bit positively. Thus the ordinary and positive upper
+bounds are preserved, and the larger positive bound gives monotonicity
+on \emph{all} binary inputs. In reverse use the unique single-bit
+code for each ordinary letter and fix ignored subtrees. Expansion
+through a finite block preserves positive dependence on its one
+variable bit and keeps route maxima on the exits. Indeed for a
+prefix of maximum $a$ replace every subsequent exit colour $k$ by
+$\max(a,k)$. This substitution preserves the transition implication
+even when it identifies two atoms. Hence the expansion preserves
+both kinds of lower bound. Priority compression as in
+Corollary~\ref{cor:gap} preserves positivity and proves the two
+minimum counts. Enumeration gives the upper bound on the decision
+problem since the transition implications are finite truth-table tests.
+
+Finally, for $[1,2]$ use the nondeterministic \Buchi{} conversion
+in Section~\ref{sec:small} and guess smaller letters. For $[0,1]$
+apply this to the increasing language obtained by complementing
+both the input bits and the answer, then undo both operations.
+Dualizing the transitions and interchanging the two letters preserves
+positivity. For an even singleton use the nondeterministic safety
+construction of Section~\ref{sec:small} and the same smaller-letter
+guess. The empty language uses a false transition. Duality as above
+handles an odd singleton. Even shifts cover all remaining intervals.
+\end{proof}
+
 \section{Fixed points of the modal \texorpdfstring{$\mu$}{mu}-calculus}\label{sec:modal}
 
 The models remain full ordered binary trees. Use node-letter tests,
@@ -1849,7 +2148,8 @@ sets. The binders $\mu$ and $\nu$ take its least and greatest fixed
 points. A closed formula defines the trees satisfying it at the root.
 Use distinct names for all binders, renaming copies apart.
 
-We use the dependency-sensitive interval convention. Assign each
+We use the dependency-sensitive interval convention
+of Lehtinen and Quickert~\cite[Definition~3]{LQ}. Assign each
 binder $X$ a priority $\Omega(X)\in J$, odd for $\mu$ and even for
 $\nu$. Whenever $X$ binds outside $Y$ and a reference to $X$ occurs
 free in the subformula beginning at the binder of $Y$, require
@@ -2028,70 +2328,551 @@ Section~\ref{sec:gap} also holds for the minimum width of one common
 dependency-respecting priority interval, allowing either starting parity.
 Compressing the priorities in order as in that proof preserves the
 dependency inequalities.
-The class of models and the two named successor relations stay fixed.
+A numbering of width one, including the case of no binders, would
+also fit into a two-priority interval. Thus restricting
+Proposition~\ref{prop:modal} to intervals containing both parities
+loses nothing in the gap argument.
 
+\paragraph{Counting changes on a chain.}
+Another measure counts the largest number of blocks of like binders
+on a single dependency chain, with a lone binder counting as one
+(see~\cite{BW}). For instance, a conjunction of two independent
+one-binder formulas of opposite kinds has chain measure one but
+requires two priorities for this syntax. For our binary-tree
+family the \emph{minimum} chain measure is exactly $n$ in both cases.
+For the upper bound translate the components in reverse topological
+order, substituting closed formulas for exits to already translated
+components. No dependency crosses such an exit. Each component admits
+$n$ consecutive priorities, so a chain has at most $n$ blocks.
 
-\clearpage
-\section{Scope of the finite checks}\label{sec:checks}
+For the converse, suppose every chain has at most $n-1$ blocks.
+Number binders from inside out. Give $X$ the least priority of its
+parity at least $i+1$ and at least all priorities of inner binders
+$Y$ with $X$ free at the binder of $Y$. The number is at most $i+1$
+plus the largest block count of a chain starting at $X$. Indeed a
+binder without such a $Y$ gets at most $i+2$, and otherwise we choose $Y$
+maximizing $\Omega(Y)$ among these inner binders. Extending a chain from this $Y$ outwards by $X$ adds a block
+exactly when the priority must increase by one.
+Thus the whole formula fits into $I=[i+1,i+n]$, a contradiction.
+The gap therefore concerns the common interval even for formulas.
 
-The companion program \texttt{verify.py} uses the Python standard
-library with assertions enabled. The option \texttt{--core} runs the
-checks below. Without that option the program also exercises related
-finite constructions. Counts describe the fixed test suite, including
-its seeded samples.
+\paragraph{Positive occurrences of the letter.}
+On full ordered binary trees with a single proposition $p$ encoding
+the letter, Theorem~\ref{thm:positive} holds verbatim for definability
+by a formula positive in $p$ at the prescribed index. In the translation
+from a positive test, use $\delta_0\lor(p\land\delta_1)$ in each
+one-step expression. Scalar elimination preserves positivity.
+Conversely, for a positive formula, fix any set of successful exits
+in the local game of Section~\ref{sec:modal}. Changing the local bit
+from $0$ to $1$ can only turn losing terminals into winning ones.
+Hence the winning exit sets for $0$ are also winning for $1$.
+The two resulting transitions satisfy the required implication.
+For a singleton interval the same translations apply with both
+terminal outcomes kept as constants, without using absorbing states
+of the missing parity. This argument uses the named successors of
+this section.
 
-\begin{itemize}
-\item \texttt{graph\_tests} compares the parity solver with independent
-positional strategy enumeration. \texttt{safra\_tests} checks the
-named-tree construction on ultimately periodic words.
-\texttt{context\_tests} compares finite block effects with direct play.
-\item \texttt{tape\_tests} and \texttt{invariant\_tests} exercise bounded
-tapes, synchronous windows, inverse closure, boundary stops, tag
-consistency and loop deletion.
-\item \texttt{term\_tests} checks the possible values of both marking
-operations on finite games. \texttt{contraction\_tests} checks the two
-walks and their final order closures on finite families of vectors.
-\item \texttt{forecast\_tests} compares the modified game with the
-restarted \Buchi{} simulation, including simultaneous forecast choices,
-the counterexample without the path condition, and markings inside
-and outside the strategy subtree.
-\item \texttt{certificate\_tests} checks missing and conflicting symbols,
-finite covers against simultaneous comparisons, and $3\,896$ explicit
-strategy tables, including tables with both good and bad traces.
-\item \texttt{side\_block\_tests} checks the depth-two collapse with
-fixed side and spare trees. It enumerates all $129\,881$ assignments
-to the distinct colored exits across the sampled transitions. It tests
-both implications in \eqref{eq:sandwich}, including a case with no
-common lower labelling.
-\item \texttt{total\_language\_tests} checks a combined $[0,2]$ machine
-for one explicit cover on $314$ graph presentations. It checks all
-$144$ ordered pairs of side profiles and $170$ seeded examples.
-The suite requires a reachable side with distinct observations at two
-addresses and an input with both exceptional values at different positions.
-\item \texttt{modal\_tests} compares simultaneous fixed points and two
-scalar elimination orders with independent finite parity games.
-\end{itemize}
+\section{One relation and arbitrary branching}\label{sec:frames}
 
-The option \texttt{--exhaustive} adds a finite enumeration of forecasts
-on all $108$ reachable two-successor graph structures on three named
-vertices rooted at $0$, after sorting the successor pair at each
-vertex. Exchanging directions permutes the letters and forecasts
-tested. At each vertex there are three priorities in $[1,3]$ and
-seven combinations of owner, decoration and forecast set. The latter
-are one Eve case, three free cases, one immediate loss and two forced
-directions. This gives $108\cdot21^3=1\,000\,188$ additional cases.
+In a Kripke structure a modality can have several successors, or
+none. Simply replacing each named direction by an existential modality
+does not preserve equivalence. For instance, on a functional relation
+$\Diamond p\land\Diamond\neg p$ is always false. With two successors it
+may be true. Even agreement about the next letter would say little
+about the rest of a computation. We extend the particular reduction,
+avoiding any need to test functionality.
 
-These are regression and enumeration checks on finite presentations.
-They give no formal proof of undecidability. They cannot certify
-strictness of the hierarchy, exhaust all potential index witnesses,
-or establish the equivalence with halting on arbitrary machines.
+\begin{theorem}[Modal index on Kripke structures]\label{thm:frames}
+Fix a finite interval $J$ with $|J|\ge3$. For closed modal
+$\mu$-calculus formulas with one accessibility relation, it is
+recursively enumerable complete under computable many-one reductions
+to decide equivalence over all pointed Kripke structures to a formula
+admitting a numbering in $J$ as in \eqref{eq:dependency}. This holds
+even without proposition letters, and also if equivalence is tested
+only on structures of outdegree at most two. In either setting one
+may further restrict to finite structures. For each $n\ge3$ the
+distinction between minimum interval widths $n$ and $n+1$ remains
+undecidable here as well, even when equivalent input formulas
+in both $[0,n]$ and $[1,n+1]$ are supplied.
+\end{theorem}
+
+We first work with labelled structures having two relations. A
+\emph{serial} structure has at least one successor of each kind at
+each point. On such structures an address $w$ denotes the nonempty
+family of endpoints obtained by following its sequence of relations.
+Write $\langle w\rangle$ and $[w]$ for existential and universal choice of
+an endpoint. We reason on the unfolding, so different histories are
+different occurrences. A \emph{functional} unfolding has one successor
+of each kind and is just a labelled full ordered binary tree.
+
+\subsection{Modal tests and equivalence}
+
+A modal test uses atoms $\langle e\rangle q$ and $[e]q$ in its positive
+transition formulas. At the former Eve chooses the successor and at
+the latter Adam does. The player required to move loses if there is
+no such successor. The translations of Section~\ref{sec:modal} apply
+to these tests with the same priorities. In the local game stop just
+\emph{before} choosing the successor, retaining the modality, state
+and route maximum as the exit atom. The local construction is finite
+even at a point with infinitely many successors. In the other
+translation use the indicated modality on each variable in the
+one-step expression. The two approximant arguments apply to sets
+of points without any change to dependencies. In particular truth
+is preserved by unfolding, since histories in the game lift and
+project with the same moves and priorities.
+
+For completeness, equivalence is decidable here by the same tree
+algorithms. Translate a formula for the symmetric difference into a
+test. In a satisfying structure keep at each point only the edges
+selected by one positional winning strategy at its existential
+modal choices on the winning region. The number of edges needed per
+point is bounded by the number of such choices in the finite control.
+All relevant Eve moves remain available and Adam has only lost moves.
+Unfold the result, using a fixed positive number of child slots for
+each relation and marking absent slots in the node label. Expand a
+diamond into a disjunction and a box into a conjunction over the
+present slots. A fixed finite block with one leaf per slot implements
+this test on a binary tree, ignoring surplus leaves and data below
+absent slots. Conversely every such tree describes a structure.
+Section~\ref{sec:enumerate} decides emptiness and in the nonempty
+case supplies a regular tree. Folding its finitely many block types
+with the indicated edges gives a finite separating structure. This
+also proves the assertion about finite structures. For outdegree
+at most two, use two slots directly for the single relation, with
+the same decoding and folding argument. Enumerating formulas
+with a numbering in $J$ now gives the upper bound.
+
+\subsection{Extending the cover on serial structures}\label{sec:serialcover}
+
+We need modal tests for $U^*,V_0^*,V_1^*$ over the term alphabet
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On functional unfoldings these tests give $U,V_0,V_1$ of
+Theorem~\ref{thm:cover}. On all serial structures the two $V_i^*$
+are disjoint subsets of $U^*$.
+\item The test for $U^*$ uses $J$. All three tests are computable
+from the original instance.
+\item If the machine halts, there are modal $J$-tests $X_i^*$ giving
+a cover as in \eqref{eq:cover} on \emph{all} serial structures.
+\end{enumerate}
+The last assertion requires some care. At a term with a prescribed
+value, a recognizer for that value can be called many times by
+different controls. We arrange that all successful answers agree
+there. On enlarged terms we need only one successful answer.
+
+\paragraph{Combining several answers.}
+For a nonempty family of nonempty bit sets $Y_z$, use the set of
+possible disjunctions of one bit from each set. Explicitly,
+\begin{equation}\label{eq:join}
+ \begin{aligned}
+  1\text{ is possible}\quad &\iff\quad \exists z\ (1\in Y_z),\\
+  0\text{ is possible}\quad &\iff\quad \forall z\ (0\in Y_z).
+ \end{aligned}
+\end{equation}
+This operation preserves nonemptiness, sends a family of singletons
+to a singleton, and acts as the identity on a one-member family.
+For example, if two successors give $\{0\}$ and $\{1\}$, the answer
+is $\{1\}$. Taking a diamond for each query would give both bits,
+destroying uniqueness even with completely determined arguments.
+At any address used to supply one argument apply \eqref{eq:join}
+over its endpoints. This includes the child of a negation, the
+objects below a leaf header, the game roots below an operation
+header and the arguments attached to individual game nodes.
+For negation combine first and then exchange the bits.
+
+\paragraph{Words.}
+Use the fixed block addresses of Section~\ref{sec:wordtrees}.
+At a marker root play the indicated game, the owner choosing both a
+direction and a successor in it. For a bit slot use existential choice
+of a marker root at that address followed by this game. This defines
+one Boolean value per slot, tested in $J$. A word path follows a
+continuation at each block until the stop tag. Use distinct tags
+for continuing and stopping, as before. The enlarged leaf condition
+requires that \emph{every} word path stop and, on each path, some
+tagged lower word for a vertex be witnessed by the true bits.
+
+To see why this last test uses only positive bit queries, take the
+finite word automaton guessing the lower letters. On one path keep
+the subset of states reachable using supported guesses. At a block
+one may claim any subset of the next reachable states by exhibiting
+for each a predecessor in the current subset, an allowed transition
+and the required true bits. Pass the claimed subset universally to
+all continuations. Test intersection with the accepting states at
+the stop and use odd priority on an endless search. Underestimation
+cannot turn a failing path into a success, by induction along that
+path. Passing the entire reachable set works whenever all paths pass.
+This permits different lower witnesses on paths with a common prefix.
+
+For original leaves require the original format on every path, using
+the exact downsets with both truth values available to the unrestricted
+test. Check the fixed internal labels and padding at every prescribed
+address, universally for fixed subtrees. The letter at each block is
+then unique. Give each path the possible bits of its legal word
+as in Section~\ref{sec:separation} and combine them by \eqref{eq:join}.
+The two queries amount to some path outside $T$ and all paths outside
+$S$, respectively, with $S,T$ read on the decoded words. These
+are effective tests by ordinary finite word control.
+
+When the machine halts, on each enlarged path use the two upward
+word tests of Theorem~\ref{thm:cover} as the successful bits and
+combine them by the same rule. For $1$ use an existential path with
+a supported word of the invariant class. For $0$ use the universal
+subset construction just given for the other class. Every path has
+a successful bit. On original paths the bit is unique and allowed.
+Consequently the combined answer is nonempty on enlarged leaves
+and unique and allowed on original leaves.
+
+\paragraph{Games and calls.}
+Check the format and absence of infinite chains of calls universally,
+including every realization of every structural address. Use enlarged
+leaves for $U^*$ and original leaves for validity. As before, the
+former test uses $J$. At a game node there are now two nonempty
+families of continuations. A marking chooses a direction, never an
+individual successor. For a fixed marking, $E$ quantifies over all
+paths respecting the marked directions at Eve nodes, and $A$ over
+some path respecting them at Adam nodes. Once a direction is fixed,
+all its realizations are available to the path. These two tests and
+their complements still use the branch tests of
+Section~\ref{sec:separation} with the corresponding boxes and diamonds.
+
+On valid terms compute possible sets by well-founded recursion.
+The occurrences can now be uncountable. The same ordinal rank
+construction applies to the set of all finite histories, since an
+unranked occurrence at stabilization would have an unranked child.
+Combine attached arguments by \eqref{eq:join} to give the allowed
+markings at each node. The possibility table of
+Section~\ref{sec:separation} has the following precise interpretation.
+For $E=1$, let Eve choose an allowed direction at her nodes and let
+Adam choose its realization. At his nodes he chooses both. For $A=0$
+interchange the two players and require Adam's odd win. Strategies
+choosing directions in these games extend to markings on the
+unfolding, since the history specifies each visited occurrence.
+For $E=0$ or $A=1$ a single witnessing path with allowed directions
+at the constrained nodes suffices. Thus all four possibilities are
+modal tests with unrestricted priorities.
+
+To implement exact-set queries, perform any complementation on
+the games with displayed allowed sets, before introducing calls.
+At a combined argument the exact answer is $\{0\}$ if all endpoints
+give $\{0\}$, and $\{1\}$ if some endpoint gives $\{1\}$. It is
+$\Dir$ if all endpoints give $\{0\}$ or $\Dir$ and at least one
+gives $\Dir$. These three tests use only positive calls for exact
+sets. Define $V_i^*$ by validity and final set $\{i\}$. On a
+functional unfolding each combination has a single argument, so
+the original semantics is recovered. This gives (i) and (ii).
+
+For (iii), use the two successful-bit tests for leaves and implement
+\eqref{eq:join} by a diamond for $1$ and a box for $0$ at the
+specified calls. At a game node guess a marking bit and check its
+success by a separate conjunct. Run the fixed-marking test for the
+requested result. Intersect the final tests with $U^*$. By induction,
+on enlarged arguments there is always at least one successful bit.
+Fix one at every node, choosing the smaller in a tie. One of the
+two game outcomes then holds, and the same marking can be used at
+every query, proving coverage. On valid arguments all successful
+bits are unique and allowed by induction. Thus every winning
+evaluation must use the same bit at each queried occurrence,
+regardless of the control making the query. The two fixed-marking
+outcomes are complementary, so the successful bit is again unique
+and allowed. This proves the exclusions on $V_i^*$ and completes
+the construction of the cover.
+
+\subsection{From a serial cover to a total modal test}\label{sec:serialside}
+
+We now extend the product-alphabet construction of
+Section~\ref{sec:total}. Its restriction to functional unfoldings will
+be exactly an instance of that construction.
+
+\paragraph{Certificates and the side at a position.}
+Use modal presentations of $V_i^*$ in disjunctive normal form, with
+sinks for constants. A certificate letter again lists one clause per
+state. For correctness, require every trace to win, allowing the
+trace to follow \emph{every} successor in the indicated direction
+even at a diamond. This stronger rule is sufficient on serial
+structures. From a correct table Eve can choose any realization at a
+diamond, and all replies at boxes are checked. Completeness of this
+rule is needed only on functional unfoldings, where it follows from
+positional determinacy. The test is still co-\Buchi{}, since a bad
+trace is witnessed by one path, one trace of states and an odd
+recurring maximum.
+
+At a skeleton position there could be several endpoints of $10$.
+We need one decoded side at that position. Form a side structure
+with a new root. If $w_e$ is the block address of continuation $e$
+in Section~\ref{sec:decoder}, its $e$-successors at the new root
+are \emph{all} endpoints of $10w_e$ from the position. At subsequent
+points use all endpoints of $w_e$ from the current point. For each
+bit address $w$ test for some endpoint of $10w$ at the root, or of
+$w$ subsequently, winning the $J$-game on the second coordinate
+with the owner choosing the realization. This defines a single bit
+vector at each side point. The construction uses just two control
+modes for the first and subsequent blocks. Each modal move expands
+into a fixed finite string of modalities.
+
+On this serial structure use $\Col,D,C,B_i$ and the decoder table
+of Section~\ref{sec:decoder}, with $U^*$ in place of $U$ and the
+certificate check just described. Check collisions and discrepancies
+by existential search, and coverage by universal traversal. On a full
+collision-free track there is one letter at each point. Guessing that
+letter with a positive bit check implements a test on the track,
+with its boxes and diamonds interpreted on the side structure.
+In particular, if $D$ and $C$ hold without collision, both certificate
+projections satisfy their respective $V_i^*$ on the \emph{same}
+underlying structure. If neither discrepancy holds, both projections
+agree with the base at every reachable point, contradicting
+disjointness. The table is therefore exhaustive. With a cover, the
+same formulas \eqref{eq:predicates} using $X_i^*$ supply the required
+forecasts. These arguments use soundness of certificates alone.
+
+\paragraph{The game on the skeleton.}
+Use $00,01$ as the two families of next positions. At an Eve node
+she chooses a direction. At an Adam node apply the four rules of
+Section~\ref{sec:prediction} to the choice of direction. Whenever
+play continues, \emph{Eve} chooses a realization of the selected
+direction, including after an Adam choice. Check \eqref{eq:path}
+on all underlying paths, allowing every realization. Apply the
+same bottom and top rules on the entire skeleton. This defines an
+effective modal test independently of a cover. For example, a free
+choice at an Adam node in the modified game uses
+$\langle 00\rangle q\land\langle 01\rangle q$ with the current game priority.
+
+When the machine halts, use the serial cover in the forecast test.
+In both $N_i$ and $Z_i$ Eve chooses a realization in the indicated
+direction. After fixing her winning strategy and one forecast at
+each free occurrence there is again a \emph{unique} predicted path
+from each history, since her strategy resolves all these choices.
+An accepting word run can be followed up to the next departure.
+Conversely Adam's winning strategy in the modified game works
+against every realization Eve might choose. Following it produces
+either a finite loss for Eve or an odd path, hence only finitely
+many restarts under \eqref{eq:path}. This proves the two simulations
+of Lemma~\ref{lem:forecasts} with the same priorities. Let $L^*$ be
+the resulting property on serial structures. It has a modal $J$-test
+if the machine halts.
+
+On functional unfoldings the presentations of $V_i^*$ restrict to
+ordinary alternating presentations of $V_i$. The certificate alphabets
+and blocks above are those obtained by using these very presentations
+in Lemma~\ref{lem:decoder}. All quantifiers over realizations of a
+direction become trivial. Thus the restriction of $L^*$ is exactly
+$L$ of Section~\ref{sec:total}. If there were a modal $J$-test on
+all serial structures, replacing each box and diamond by the named
+successor move on this restriction would give a $J$-test for $L$.
+By Theorem~\ref{thm:total} this forces halting.
+
+\subsection{Removing labels and direction names}\label{sec:unlabelled}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:frames}]
+We give the coding because a restriction on branching alone would
+not justify the passage to arbitrary structures. For a finite label
+alphabet $\Gamma$, enumerate the pairs in $\Dir\times\Gamma$ by
+$0,\ldots,r-1$. In one relation, with no proposition letters, put
+\[
+ T_0=\Box\bot,\qquad T_{k+1}=\Diamond T_k\land\Box T_k,\qquad
+ P=\Diamond^{r}\top .
+\]
+A chain of height $k$ satisfies $T_k$ at its head. Call a point live
+if it satisfies $P$. At each live point read the first $k<r$ with
+$\Diamond T_k$, using a fixed default if none exists. The pair gives
+an incoming direction and a label. These are finite modal tests,
+including their negations.
+
+From a live point let relation $e$ lead to all live points of
+incoming direction $e$ reachable in \emph{two} steps. With $P_e$
+denoting liveness and this incoming tag, translate the modalities by
+\[
+ \langle e\rangle B\ \mapsto\ \Diamond\Diamond(P_e\land B'),
+ \qquad [e]B\ \mapsto\ \Box\Box(\neg P_e\lor B'),
+\]
+where $B'$ is the translation of $B$. Require the root to be live
+and both relations to be nonempty at every point reachable by the
+decoded relations. Explicitly the guard is
+\[
+  \nu X.\bigl(P\land\Diamond\Diamond P_0\land\Diamond\Diamond P_1
+                  \land\Box\Box(\neg P\lor X)\bigr).
+\]
+It inspects only live points reachable by the decoded steps.
+There the translation evaluates the decoded serial structure. Indeed
+the two modal clauses have precisely its successor semantics, and
+each fixed-point approximant restricts to the corresponding
+approximant on the decoded reachable set, by transfinite induction. Conjoin the guard to reject outside it. The tag tests
+have no binders and the closed guard adds no dependencies to the
+translated formula.
+
+The two steps allow a binary encoding. At each node $u$ of a labelled
+full ordered binary tree give $u$ two successors, a new branching
+point leading to the two original children, and the head of a fresh
+chain of height $k$ coding the incoming direction and label of $u$.
+Use incoming direction $0$ at the root. The original nodes and
+branching points are live. No point on a marker chain is live.
+A branching point has no finite height, so only the chain supplies
+a marker at $u$. Branching points occur at odd depths and are
+never reached from the root by decoded steps. The live endpoints two steps from $u$ are exactly
+the two original children. The decoded structure therefore recovers
+the tree, and the encoding has outdegree at most two. Dead ends
+matter here. With a single serial relation and no propositions,
+the full relation between any two nonempty models is a bisimulation.
+
+Any modal $J$-test on these encodings pulls back to an alternating
+$J$-test on the tree. Store the incoming direction in finite control.
+At an original node and its branching point, expand diamonds and
+boxes into disjunctions and conjunctions over actual successors.
+The marker contribution is a constant for each entering state and
+$k$, as there is no return from a chain. Collapse the two steps by
+\eqref{eq:collapse}, keeping each route maximum. If extra proposition
+letters are permitted in a proposed equivalent formula, fix them
+all to false on the encodings. This proves the converse also against
+such formulas. A proposed equivalence limited to finite structures
+already holds on all structures of the specified outdegree by the
+finite separating model argument above.
+
+Apply the translation to $L^*$. A halting machine gives a
+$J$-formula on all structures, and any such formula pulls back to
+a $J$-test for $L$. This gives the many-one reduction.
+
+Finally take $J=[0,n-1]$. Before any cover is supplied the serial
+test has the same component bounds as in Corollary~\ref{cor:gap}.
+The tests of $V_i^*$ enter only through supplied tables, and the
+trace check has a co-\Buchi{} pair. Replacing moves by strings
+of modalities does not add any return between components. Hence we
+can use either $[0,n]$ or $[1,n+1]$. The guard has just one even
+binder, independent of the simulation. Thus the coding preserves
+both bounds and also the bound $J$ in the halting case. Pullback to
+functional trees gives both lower bounds of
+Corollary~\ref{cor:gap}, proving the asserted gap.
+\end{proof}
+
+\paragraph{The branching threshold.}
+At outdegree at most one, every closed formula has an equivalent
+formula in $[1,2]$, even with proposition letters. Indeed the
+unfolding is a finite or infinite word over valuations of the
+finitely many letters in the formula. On a finite word the winning
+state set of a modal test is computed backwards, starting with
+false diamonds and true boxes at the last position. This gives
+a regular finite-word language. Reverse the backward automaton to
+read forwards. Use an odd priority while advancing by diamonds,
+allowing a successful stop only at a last letter completing an
+accepting run, checked with $\Box\bot$.
+
+On an infinite word the two modalities coincide. Guess the tables
+of Section~\ref{sec:present} for this single direction and use
+the deterministic monitor of Section~\ref{sec:safra} to rule out
+bad traces. The resulting nondeterministic parity word automaton
+reduces to a \Buchi{} automaton by guessing an even ceiling and a
+cutoff. Use a diamond at every step, so this part rejects finite
+words. Disjoin the two tests and translate back. Applying the same
+argument to the complement and dualizing gives $[0,1]$ as well.
+Thus two successors are necessary for the hardness above.
+
+\subsection{One proposition letter}\label{sec:positiveframes}
+
+\begin{corollary}\label{cor:positiveframes}
+For each $J$ of width at least three, let the input be a closed
+one-relation formula numbered in $J$ and monotone in its only
+proposition letter $p$. Deciding whether it is equivalent to a
+formula numbered in $J$ and positive in $p$ is recursively enumerable
+complete in each of the four settings of Theorem~\ref{thm:frames}.
+\end{corollary}
+
+\begin{proof}
+On the serial structures of Section~\ref{sec:serialside}, replace
+only the marker games of the outer decoder by queries of $p$.
+For a bit at address $w$ of the new side root, evaluate
+$\langle 10w\rangle p$ from the original skeleton position.
+At subsequent side points evaluate $\langle w\rangle p$ there.
+This gives one truth value per slot. On functional unfoldings
+the resulting property is exactly $H$ from
+Section~\ref{sec:positive}, using the corresponding presentations
+of the certificate automata.
+
+The ordinary $J$-test for $H$ works on the new side structure.
+On a collision-free side a missing letter is witnessed at one
+point by the failure of all its bit queries. A bad certificate trace
+is witnessed along one path through the side structure, since even
+diamond steps of a certificate check all realizations. Thus the
+two tests implementing $\neg C$ still fit in $J$. The forecasts
+of Section~\ref{sec:positive} and the realization rule of
+Section~\ref{sec:serialside} apply unchanged. The positive test
+using one more priority works as well, with $Y_e$ now choosing
+a realization existentially. This proves monotonicity. In the
+halting case the serial cover gives a positive $J$-test, since
+every track guess is verified with a positive bit query.
+
+Encode the ordinary letters and directions by the chains of
+Section~\ref{sec:unlabelled}, retaining $p$ at the decoded points.
+Neither the guard nor the tags depend on $p$. Translation of the
+positive tests thus gives positive formulas, using the positive
+one-step expression of Section~\ref{sec:modal}. Conversely, on
+canonical encodings set $p$ false at all auxiliary points and keep
+its prescribed value at original nodes. A positive formula in $J$
+pulls back to a positive $J$-test for $H$. Indeed the local games
+are increasing in the bit at the original node and the second step
+of each block has constant auxiliary data. The finite separating
+model argument again allows a restriction to finite structures.
+The substitution in Section~\ref{sec:positive} now forces halting.
+Enumeration and equivalence give the upper bound. The monotonicity
+promise itself is decidable. With a fresh letter $q$ check validity
+of $\varphi(p)\to\varphi(p\lor q)$ over the specified structures.
+Every pair of comparable valuations of $p$ arises this way.
+\end{proof}
+
+\section{What the finite checks establish}\label{sec:checks}
+
+The proofs above are analytic. The companion program compares finite
+implementations of several steps where a change of quantifiers or a
+lost priority can affect the answer. The following distinctions are
+important for interpreting these comparisons.
+
+\paragraph{Strategies and finite words.}
+The game solver is compared with enumeration of positional strategies
+and their eventual cycles. The named-tree construction is compared
+with runs on ultimately periodic relation words. Other checks concern
+bounded tape steps, closure under inverse steps, deletion of unary
+loops and the use of a single tag along an entire word. Tests of
+the marking operations enumerate strategies on finite graphs. The
+order calculation for the two walks is checked on finite families
+of subsets.
+
+\paragraph{Infinite paths of finite presentations.}
+For the prediction game, the path condition is checked in two ways.
+One searches for a reachable strongly connected component below an
+odd ceiling that contains a cycle and sees both the ceiling and a free
+node. The other guesses a violating path by a \Buchi{} test. The
+restarted simulation and the direct game are compared with this
+condition imposed. The example in Section~\ref{sec:prediction} also
+tests the effect of dropping it. For a supplied certificate the
+program compares all-trace acceptance with the absence of a guessed
+bad trace.
+
+\paragraph{Substitution and fixed points.}
+On sampled depth-two blocks the program compares the uncontracted
+and contracted moves on all valuations of their distinct coloured
+exits. It checks the two implications of \eqref{eq:sandwich} and an
+example where no common lower labelling realizes the intermediate
+answer. A combined test for $[0,2]$ uses one explicit cover with
+finite graph presentations, including the two possible exceptions
+at different positions. The fixed-point comparison evaluates finite
+systems simultaneously, in two scalar orders and as parity games.
+For serial structures a separate check enumerates disjunctions of
+possible bits and compares enumeration of markings on small graphs
+with the games that separate direction choice from its realization.
+For positive recognition the program compares the ordinary forecast
+table and the positive Adam transition with their intended moves.
+It also checks monotonicity of the encoding on two small blocks
+with independently chosen monotone functions of the data bits.
+
+The combined examples use named successors. They do not implement
+the map from a machine description to the final automaton, the
+quantification over all candidate recognizers, or the full constructions
+on arbitrary structures in Theorem~\ref{thm:frames} and
+Corollary~\ref{cor:positiveframes}. No finite experiment
+establishes strictness or undecidability.
 
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\clearpage
-\begin{thebibliography}{13}
+\begin{thebibliography}{99}
 \interlinepenalty=10000
 
 \bibitem{Arnold}
@@ -2104,7 +2885,7 @@ The $\mu$-calculus alternation-depth hierarchy is strict on binary trees.
 \bibitem{AMN}
 Andr\'e Arnold, Henryk Michalewski and Damian Niwi\'nski.
 On the separation question for tree languages.
-\emph{Theory of Computing Systems} 55, 833--855, 2014
+\emph{Theory of Computing Systems} 55(4), 833--855, 2014
 (published online in 2013).
 \doi{10.1007/s00224-013-9461-4}.
 
@@ -2122,6 +2903,18 @@ Computer Science (MFCS)}, LIPIcs 272, 17:1--17:15, 2023.
 \doi{10.4230/LIPIcs.MFCS.2023.17}.
 Full version, \href{https://arxiv.org/abs/2305.08727}{arXiv:2305.08727}.
 
+\bibitem{Bradfield}
+Julian C. Bradfield.
+The modal mu-calculus alternation hierarchy is strict.
+\emph{Theoretical Computer Science} 195(2), 133--153, 1998.
+\doi{10.1016/S0304-3975(97)00217-X}.
+
+\bibitem{BW}
+Julian Bradfield and Igor Walukiewicz.
+The $\mu$-calculus and model checking.
+In \emph{Handbook of Model Checking}, 871--919. Springer, 2018.
+\doi{10.1007/978-3-319-10575-8_26}.
+
 \bibitem{CS}
 Lorenzo Clemente and Micha{\l} Skrzypczak.
 Deterministic and game separability for regular languages of infinite trees.
@@ -2129,12 +2922,60 @@ In \emph{48th International Colloquium on Automata, Languages, and
 Programming (ICALP)}, LIPIcs 198, 126:1--126:15, 2021.
 \doi{10.4230/LIPIcs.ICALP.2021.126}.
 
+\bibitem{CKLV}
+Thomas Colcombet, Denis Kuperberg, Christof L\"oding and Michael
+Vanden Boom.
+Deciding the weak definability of B\"uchi definable tree languages.
+In \emph{Computer Science Logic (CSL)}, LIPIcs 23, 215--230, 2013.
+\doi{10.4230/LIPIcs.CSL.2013.215}.
+
+\bibitem{CL}
+Thomas Colcombet and Christof L\"oding.
+The non-deterministic Mostowski hierarchy and distance-parity automata.
+In \emph{35th International Colloquium on Automata, Languages, and
+Programming (ICALP)}, Part II, Lecture Notes in Computer Science 5126,
+398--409. Springer, 2008.
+\doi{10.1007/978-3-540-70583-3_33}.
+
+\bibitem{CM}
+Antoine Cuvelier and R\'emi Morvan.
+A dichotomy theorem for homomorphism problems on automatic structures.
+Preprint, 2026.
+\doi{10.48550/arXiv.2602.18238}.
+
+\bibitem{EV}
+Sebastian Enqvist and Yde Venema.
+Disjunctive bases: normal forms and model theory for modal logics.
+\emph{Logical Methods in Computer Science} 15(1), Article~30, 2019.
+\doi{10.23638/LMCS-15(1:30)2019}.
+
 \bibitem{FMS}
 Alessandro Facchini, Filip Murlak and Micha{\l} Skrzypczak.
 Index problems for game automata.
 \emph{ACM Transactions on Computational Logic}
 17(4), Article~24, 1--38, 2016.
 \doi{10.1145/2946800}.
+
+\bibitem{FV}
+Ga\"elle Fontaine and Yde Venema.
+Some model theory for the modal $\mu$-calculus: syntactic
+characterisations of semantic properties.
+\emph{Logical Methods in Computer Science} 14(1), Article~14, 2018.
+\doi{10.23638/LMCS-14(1:14)2018}.
+
+\bibitem{IL}
+Olivier Idir and Karoliina Lehtinen.
+Using games and universal trees to characterise the nondeterministic
+index of tree languages.
+In \emph{52nd International Colloquium on Automata, Languages, and
+Programming (ICALP)}, LIPIcs 334, 160:1--160:19, 2025.
+\doi{10.4230/LIPIcs.ICALP.2025.160}.
+
+\bibitem{K}
+Denis Kuperberg.
+Positive first-order logic on words and graphs.
+\emph{Logical Methods in Computer Science} 19(3), Article~7, 2023.
+\doi{10.46298/lmcs-19(3:7)2023}.
 
 \bibitem{KNPS}
 Denis Kuperberg, Damian Niwi\'nski, Pawe{\l} Parys and Micha{\l}
@@ -2144,6 +2985,23 @@ In \emph{43rd International Symposium on Theoretical Aspects of
 Computer Science (STACS)}, LIPIcs 364, 63:1--63:22, 2026.
 \doi{10.4230/LIPIcs.STACS.2026.63}.
 
+\bibitem{LL}
+Karoliina Lehtinen and Nathan Lhote.
+A collapse of the parity index hierarchy of tree automata, based on
+Cantor--Bendixson ranks.
+In \emph{52nd International Colloquium on Automata, Languages, and
+Programming (ICALP)}, LIPIcs 334, 164:1--164:20, 2025.
+\doi{10.4230/LIPIcs.ICALP.2025.164}.
+
+\bibitem{LQ}
+Karoliina Lehtinen and Sandra Quickert.
+$\Sigma^\mu_2$ is decidable for $\Pi^\mu_2$.
+In \emph{Unveiling Dynamics and Complexity (CiE)}, Lecture Notes in
+Computer Science 10307, 292--303.
+Springer, 2017.
+\doi{10.1007/978-3-319-58741-7_28}.
+Full version, \href{https://arxiv.org/abs/1703.03239}{arXiv:1703.03239}.
+
 \bibitem{Mostowski}
 A.~W. Mostowski.
 Regular expressions for infinite trees and a standard form of automata.
@@ -2151,6 +3009,13 @@ In A.~Skowron (ed.), \emph{Computation Theory, Fifth Symposium},
 Zabor\'ow, 1984, Lecture Notes in Computer Science 208, 157--168.
 Springer, 1985.
 \doi{10.1007/3-540-16066-3_15}.
+
+\bibitem{NS}
+Damian Niwi\'nski and Micha{\l} Skrzypczak.
+On guidable index of tree automata.
+In \emph{46th International Symposium on Mathematical Foundations of
+Computer Science (MFCS)}, LIPIcs 202, 81:1--81:14, 2021.
+\doi{10.4230/LIPIcs.MFCS.2021.81}.
 
 \bibitem{NWpath}
 Damian Niwi\'nski and Igor Walukiewicz.
@@ -2174,6 +3039,13 @@ index problem for regular languages of infinite trees.
 Preprint, Zenodo, 2026.
 \doi{10.5281/zenodo.25762744}.
 
+\bibitem{PWcost}
+Qian Peng and Peiwei Wu.
+Uniform decidability of boundedness, domination, and eventual constancy
+for multi-counter distance--parity tree automata.
+Preprint, Zenodo, 2026.
+\doi{10.5281/zenodo.25764058}.
+
 \bibitem{Rabin}
 Michael O. Rabin.
 Decidability of second-order theories and automata on infinite trees.
@@ -2187,6 +3059,13 @@ On the complexity of $\omega$-automata.
 In \emph{29th Annual Symposium on Foundations of Computer Science
 (FOCS)}, 319--327. IEEE, 1988.
 \doi{10.1109/SFCS.1988.21948}.
+
+\bibitem{Zielonka}
+Wies{\l}aw Zielonka.
+Infinite games on finitely coloured graphs with applications to
+automata on infinite trees.
+\emph{Theoretical Computer Science} 200(1--2), 135--183, 1998.
+\doi{10.1016/S0304-3975(98)00009-7}.
 
 \end{thebibliography}
 \end{document}

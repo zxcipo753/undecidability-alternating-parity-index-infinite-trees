@@ -12,9 +12,9 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Fix a finite interval J of at least three consecutive priorities. Does a given regular tree language have an alternating parity automaton using only priorities in J? This problem is complete for the recursively enumerable sets under computable many-one reductions, even for input given by a nondeterministic parity automaton on full infinite ordered binary trees over two letters. We reduce blank-input halting to the existence of a regular invariant, encode the invariant by two tests on a regular domain, and recover both tests from a single separator by well-founded substitution. A cover with prescribed union then supplies predictions in a game whose winner is independent of the predictions. Two simultaneous strategy certificates turn this game into one language defined on every tree. Even with the starting parity left open, it is undecidable whether three or four priorities are necessary on a family for which these are the only possibilities. The fixed-interval result transfers to the dependency-sensitive alternation index of the modal mu-calculus with separately named successors.",
-  "version": "1.0.1",
+  "description": "For each fixed finite interval of at least three consecutive priorities, alternating index feasibility is complete for the recursively enumerable sets under computable many-one reductions. The input can be a nondeterministic parity automaton on full infinite ordered binary trees over two letters. The reduction uses well-founded substitution to turn a partition into separation, then predictions and two shared strategy certificates to prescribe the answer on every tree. For each n at least three, a family admitting alternating presentations in both [0,n] and [1,n+1] has minimum priority count n or n+1, and it is undecidable which count suffices. For increasing languages already given by an alternating test in the fixed interval, deciding whether an equivalent test can read the bit only positively in that interval is also recursively enumerable complete. The corresponding modal mu-calculus result concerns a common dependency-respecting priority interval. It extends to one relation without proposition letters, including finite structures of outdegree at most two. The positive definability result extends to the same structures with one proposition letter.",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
-  "access_right": "open"
+  "access_right": "open",
+  "version": "1.1.0"
 }
