@@ -1,18 +1,10 @@
 # Undecidability of the Alternating Parity Index on Full Binary Trees
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
+Qian Peng and Peiwei Wu  
 December 30, 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
-Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Corresponding author Qian Peng · [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)
 
-[Zenodo, all versions](https://doi.org/10.5281/zenodo.25770137) · [Archived preprint](https://doi.org/10.5281/zenodo.25780812) · [Repository](https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees)
-
-## Source and archived preprint
-
-The manuscript in `main.tex` adds Theorem 9.4 and its modal consequences
-to the archived preprint. The proof exposes the subsets encoding a word
-and checks whether a certificate omits any displayed element. The archived
-PDF predates this result. Build from the source for the full text.
-The companion software includes a finite check of this comparison.
+[Zenodo, all versions](https://doi.org/10.5281/zenodo.25770137) · [Repository](https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees)
 
 ## Result
 
@@ -71,23 +63,30 @@ The link to [nondeterministic index feasibility](https://doi.org/10.5281/zenodo.
 in Section 3 concerns the two-priority case only. The proof for three
 or more priorities is independent of that result.
 
-## Stage 1 of the Lean 4 formalization
+## Lean 4 formalization
 
-[`Index-lean4-stage1.tar.gz`](Index-lean4-stage1.tar.gz) contains the
-sources and verification records. The development proves Lemmas 2.1,
-2.2, 7.1 and 7.2, Proposition 10.1 and Facts 4.2 and 5.2. The pointwise
-bounds and minima in Corollary 9.2 and Theorem 9.3 are proved for
-individual machines. The effective reduction, determinization and
-enumeration, the full serial and finite-model arguments, and Theorem 9.4
-and its consequences remain outside this coverage. The Main Theorem
-is open in Lean.
+The v1.2.2 companion `alternating-parity-index-lean4-e2e-v122.tar.gz` contains
+the proofs of the Main Theorem, the seventeen numbered results and
+Facts 3.1, 4.2 and 5.2. Theorem 9.4 and Corollary 11.3 cover every
+pair of widths 3 ≤ n < m. The Section 3 observation about two priorities
+takes the nondeterministic Büchi decision procedure as an argument.
+None of these results depends on that argument.
 
-The archive retains the proof sources, export and kernel records of
-the archived preprint. Its statement inventory and scope refer to
-`main.tex` here. After extracting the archive in a separate directory,
-run `python3 -B -W error verify_bundle.py /path/to/main.tex` there
-with the path to this manuscript. This checks the evidence and
-correspondence without rebuilding the proofs. See `SCOPE.md` for details.
+Extract the archive into an empty directory. From that directory run
+one of the following commands. The first looks for the paper at
+`../upstream_ref/main.tex` and then `../upstream/main.tex`. The second
+uses a manuscript placed directly in the parent directory.
+
+```sh
+python3 -IB verify_bundle.py
+python3 -IB verify_bundle.py ../main.tex
+```
+
+The verifier accepts the original v1.2.1 build reference and the
+v1.2.2 manuscript. Only the Formalization section differs. It checks
+the archived evidence, source hashes and statement inventory offline.
+It does not run a new kernel check. See `SCOPE.md` in the archive
+for the mathematical correspondence and `SHA256SUMS` for its file list.
 
 ## Build and reproduce
 
@@ -100,10 +99,11 @@ tectonic main.tex
 ```
 
 The finite checks use Python 3 and its standard library with assertions
-enabled. Run the default suite with
+enabled. Its checks use Python `assert`, so leave optimization off.
+Run the default suite with
 
 ```sh
-python3 -B -W error verify.py
+python3 verify.py
 ```
 
 A successful run ends with `PASS` and exit status zero. The optional

@@ -3683,22 +3683,22 @@ undecidability.
 
 \section*{Formalization}
 
-The accompanying Lean~4 development proves
-Lemmas~\ref{lem:strict}, \ref{lem:pair}, \ref{lem:positive}
-and~\ref{lem:forecasts}, Proposition~\ref{prop:modal} and
-Facts~4.2 and~5.2. For individual machines of the reduction it also establishes
-the interval bounds and the exact minima in
-Corollary~\ref{cor:gap} and Theorem~\ref{thm:positive}.
-The arbitrary gaps of Theorem~\ref{thm:cost} and their modal
-counterparts are outside this formalization.
+The Lean~4 development proves the Main Theorem, the seventeen numbered
+lemmas, propositions, theorems and corollaries from
+Lemma~\ref{lem:strict} through Corollary~\ref{cor:costframes}, and
+Facts~3.1, 4.2 and~5.2. The reductions act on codes for finite
+transition tables and closed formulas. For the Main Theorem the
+output describes a nondeterministic automaton on full infinite binary
+trees over two letters. The upper bound uses enumeration and decidable
+equivalence.
 
-The Main Theorem remains open in Lean. The passage from individual
-languages to a reduction on finite descriptions requires the
-determinization in Fact~3.1, effective construction of the
-nondeterministic input automata and, for the upper bound, enumeration
-with decidable equivalence. The one-relation proofs cover canonical
-encodings. The construction on arbitrary serial structures and the
-finite-model argument remain to be formalized.
+The proofs of Theorem~\ref{thm:cost} and Corollary~\ref{cor:costframes}
+allow every pair of widths $3\le n<m$. The modal results cover the four
+classes of Theorem~\ref{thm:frames}, including structures with dead ends.
+The separate observation in Section~3 about two priorities takes a
+decision procedure for nondeterministic \Buchi{} feasibility as a
+hypothesis. None of the results listed above uses this hypothesis
+or the decision procedure cited there from~\cite{PW}.
 
 \section*{Author contributions and AI disclosure}
 

@@ -12,7 +12,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For each fixed finite interval of at least three consecutive priorities, alternating index feasibility is complete for the recursively enumerable sets under computable many-one reductions. The input can be a nondeterministic parity automaton on full infinite ordered binary trees over two letters. The reduction uses well-founded substitution to turn a partition into separation, then predictions and two shared strategy certificates to prescribe the answer on every tree. For each n at least three, a family admitting alternating presentations in both [0,n] and [1,n+1] has minimum priority count n or n+1, and it is undecidable which count suffices. For increasing languages already given by an alternating test in the fixed interval, deciding whether an equivalent test can read the bit only positively in that interval is also recursively enumerable complete. For any fixed 3 ≤ n < m, the ordinary minimum can be fixed at n while the positive minimum is either n or m. Distinguishing the two values is undecidable even given an ordinary presentation with n priorities and a positive one with m. Both completeness results and both gaps extend to the modal mu-calculus with a common dependency-respecting interval, including on finite structures of outdegree at most two with a single relation. Ordinary index feasibility needs no proposition letters and positive definability needs one. The accompanying Stage-1 Lean 4 companion proves selected game, translation, and machine-level bounds; the effective reduction, the Main Theorem, and the arbitrary positive gaps remain outside its scope.",
+  "description": "<p>Fix a finite interval J of at least three consecutive priorities. Given a nondeterministic parity automaton on full infinite ordered binary trees over two letters, deciding whether its language has an alternating presentation in J is complete for the recursively enumerable sets under computable many-one reductions. For every n ≥ 3, even given equivalent presentations in [0,n] and [1,n+1], it is undecidable whether n priorities suffice with either starting parity.</p><p>The reduction encodes a regular invariant by two tests whose answers predict moves in a parity game. Every valid pair yields the same total language. In the absence of such a pair, two shared strategy certificates force any proposed recognizer to violate strictness of the index hierarchy.</p><p>For increasing languages presented by an alternating J-automaton, deciding whether the input bit can be read only positively in J is also recursively enumerable complete. For any 3 ≤ n &lt; m, the ordinary minimum can be fixed at n while the positive minimum is either n or m. Distinguishing the two values is undecidable even with an ordinary n-priority and an equivalent positive m-priority presentation. Both completeness results and both gaps extend to the modal μ-calculus with a common dependency-respecting interval, including finite structures with one relation and outdegree at most two.</p><p>The archive alternating-parity-index-lean4-e2e-v122.tar.gz contains Lean 4 proofs of the Main Theorem, the seventeen numbered results and Facts 3.1, 4.2 and 5.2.</p>",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -23,7 +23,7 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25790792",
+      "identifier": "10.5281/zenodo.25818708",
       "relation": "isNewVersionOf",
       "scheme": "doi"
     },
@@ -33,5 +33,5 @@
       "scheme": "url"
     }
   ],
-  "version": "1.2.1"
+  "version": "1.2.2"
 }
