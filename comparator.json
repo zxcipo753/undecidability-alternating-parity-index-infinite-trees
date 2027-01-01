@@ -1,0 +1,19 @@
+{
+  "challenge_module": "IndexChallenge",
+  "solution_module": "IndexSolution",
+  "theorem_names": [
+    "Index.Effective.Uniform.main_theorem",
+    "Index.Effective.Uniform.first_interval",
+    "Index.Effective.Uniform.alternating_complete",
+    "Index.Effective.Uniform.width_undecidable",
+    "Index.SyntaxCode.modal_index_all",
+    "Index.SyntaxCode.positive_all",
+    "Index.OrderedGraph.costframes",
+    "Index.OrderedGraph.costframes_undecidable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

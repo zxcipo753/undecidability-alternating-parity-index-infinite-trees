@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: "Undecidability of the Alternating Parity Index on Full Binary Trees"
+  description: "For every finite priority interval J with |J| >= 3, deciding whether the language recognized by an input nondeterministic parity automaton on full infinite ordered binary trees over two letters admits an alternating parity presentation with priorities in J is RE-complete under computable many-one reductions (with each target quantifying over a fixed J). IndexChallenge declares eight targets covering fixed-interval tree-automaton completeness, [0, 2] specialization, alternating-input completeness, two-automaton width undecidability, fixed-interval closed one-relation modal definability (with and without monotone positivity) without proposition letters, and the finite-model ordered cost-frame halting reductions pairing ordinary width/blocks n against positive halting/non-halting gap (n vs m)."
+  url: https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository snapshot; the Zenodo preprint retains Creative Commons Attribution 4.0 International (CC BY 4.0)."
+
+classification:
+  arxiv: [cs.FL, cs.LO, math.LO]
+  msc2020: ["03D35", "03D25", "03D05", "68Q45"]
+
+sources:
+  - type: paper
+    title: "Undecidability of the Alternating Parity Index on Full Binary Trees"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25836883"
+    location: "Zenodo v1.2.2, 30 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25770137. Upstream manuscript main.tex at repository https://github.com/zxcipo753/undecidability-alternating-parity-index-infinite-trees commit a6c222f4be63024c732bd8eca6e1d1b8582e9568; this Palomar submission snapshot packages standalone IndexChallenge.lean alongside Index/ and IndexSolution.lean."
+  - type: paper
+    title: "The mu-calculus alternation-depth hierarchy is strict on binary trees"
+    authors: [André Arnold]
+    id: "doi:10.1051/ita:1999121"
+    location: "RAIRO - Theoretical Informatics and Applications 33(4-5), 1999"
+    relationship: background
+    note: "Strictness of the alternation-depth hierarchy on binary trees."
+  - type: paper
+    title: "The modal mu-calculus alternation hierarchy is strict"
+    authors: [Julian C. Bradfield]
+    id: "doi:10.1016/S0304-3975(97)00217-X"
+    location: "Theoretical Computer Science 195(2), 1998"
+    relationship: background
+    note: "Strictness of the modal mu-calculus hierarchy."
+  - type: paper
+    title: "On guidable index of tree automata"
+    authors: [Damian Niwiński, Michał Skrzypczak]
+    id: "doi:10.4230/LIPIcs.MFCS.2021.81"
+    location: "MFCS 2021, LIPIcs 202"
+    relationship: background
+    note: "Index and guidability framework for alternating tree automata."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "IndexChallenge exposes eight selected declarations: Index.Effective.Uniform.main_theorem (RE-completeness for each fixed interval J with |J| >= 3), first_interval (specialization J = [0, 2]), alternating_complete (unnumbered consequence allowing alternating input bands), width_undecidable (non-separability of promised widths n vs n+1 on two-automaton inputs for n >= 3), Index.SyntaxCode.modal_index_all (letter-free closed one-relation modal definability in J with |J| >= 3), positive_all (monotone yes-set completeness and promise undecidability on single-letter closed inputs), Index.OrderedGraph.costframes, and costframes_undecidable (computable mapping from blank machines to ordered cost frames with ordinary width/block count n and positive width/block gap n vs m for arbitrary independent lower endpoints with |J|, |G| >= 3, 3 <= n < m)."
+  conventions: "Many-one reductions target coded finite representations (NumericalIndex automata and SyntaxCode modal formulas) using Mathlib REPred, ComputablePred, and computable reductions from ComputablePred.halting_problem. Fixed-interval modal definability (modal_index_all, positive_all) tests existence of an equivalent formula admitting a dependency-respecting numbering in a single interval J (|J| >= 3), distinct from counting minimum dependency chains. Notice Index.OrderedGraph.costframes generalizes the manuscript's common-origin J=[i,i+n-1], G=[i,i+m-1] by allowing independent lower endpoints with widths 3 <= n < m and placing the computable reduction map and witnesses before forall fin. positive_all proves RE-completeness of monotone yes-instances and no total promise decider without forcing hardness reduction outputs into the promise on every input. The full Index/ and IndexSolution.lean development in this repository proves all 17 numbered non-Fact results, the Main Theorem, and all 3 Facts."
+  excluded: "Not declared in IndexChallenge comparator targets: Lemmas 2.1-2.2, Facts 3.1, 4.2, and 5.2, partition/separation/cover completeness, Proposition 6.2, Lemmas 7.1-8.1, explicit valid-output reductions in 9.1-9.2, tree positivity and small-width gaps in 9.3-9.4 (note modal_index_all/positive_all concern coded formulas rather than tree automata and width_undecidable uses two automata rather than two formulas), named-successor translations in 10.1, the general lettered case of 11.1, conditional Buchi inference, state bounds, local width/conversion costs, directional formula consequences, and outdegree-one collapses (proved results remain in IndexSolution)."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "Computable reductions target discrete coded automata and modal syntax (NumericalIndex, SyntaxCode) rather than concrete ASCII lexing/parsing."
+  - "IndexChallenge exports eight selected targets (with formula-level letter-free/single-letter clauses rather than full general-lettered Theorem 11.1 or tree-automaton variants of 9.3-9.4); remaining numbered lemmas and Facts stay in IndexSolution."
